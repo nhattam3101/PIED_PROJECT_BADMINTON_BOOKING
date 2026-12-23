@@ -34,7 +34,7 @@ export const CourtCard: React.FC<CourtCardProps> = ({ court }) => {
   return (
     <div
       className="group rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 cursor-pointer"
-      style={{ border: "1px solid rgba(0,0,0,0.06)", background: "white" }}
+      style={{ border: "1px solid color-mix(in srgb, var(--ink) 6%, transparent)", background: "var(--card)" }}
     >
       {/* Image */}
       <div className="relative overflow-hidden" style={{ height: "200px" }}>
@@ -47,12 +47,12 @@ export const CourtCard: React.FC<CourtCardProps> = ({ court }) => {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.4))",
+              "linear-gradient(to bottom, transparent 50%, color-mix(in srgb, var(--ink) 40%, transparent))",
           }}
         />
         <span
-          className="absolute top-3 left-3 px-3 py-1 rounded-full text-white text-xs"
-          style={{ background: court.tagColor, fontWeight: 700 }}
+          className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs"
+          style={{ background: court.tagColor, color: court.tagColor === "var(--shuttle)" ? "var(--ink)" : "var(--background)", fontWeight: 700 }}
         >
           {court.tag}
         </span>
@@ -64,7 +64,7 @@ export const CourtCard: React.FC<CourtCardProps> = ({ court }) => {
           style={{
             fontWeight: 700,
             fontSize: "1.05rem",
-            color: "#1a1a2e",
+            color: "var(--foreground)",
             marginBottom: "6px",
           }}
         >
@@ -73,7 +73,7 @@ export const CourtCard: React.FC<CourtCardProps> = ({ court }) => {
 
         <div
           className="flex items-center gap-1 mb-2"
-          style={{ color: "#9ca3af", fontSize: "0.85rem" }}
+          style={{ color: "var(--muted-foreground)", fontSize: "0.85rem" }}
         >
           <MapPin size={13} />
           <span>{court.location}</span>
@@ -81,23 +81,23 @@ export const CourtCard: React.FC<CourtCardProps> = ({ court }) => {
 
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-1">
-            <Star size={14} fill="#FFB300" color="#FFB300" />
+            <Star size={14} fill="var(--shuttle)" color="var(--shuttle)" />
             <span
               style={{
                 fontWeight: 700,
-                color: "#1a1a2e",
+                color: "var(--foreground)",
                 fontSize: "0.9rem",
               }}
             >
               {court.rating}
             </span>
-            <span style={{ color: "#9ca3af", fontSize: "0.8rem" }}>
+            <span style={{ color: "var(--muted-foreground)", fontSize: "0.8rem" }}>
               ({court.reviews})
             </span>
           </div>
           <div
             className="flex items-center gap-1"
-            style={{ color: "#00897B", fontSize: "0.8rem" }}
+            style={{ color: "var(--primary)", fontSize: "0.8rem" }}
           >
             <Clock size={13} />
             <span style={{ fontWeight: 600 }}>{court.available}</span>
@@ -110,7 +110,7 @@ export const CourtCard: React.FC<CourtCardProps> = ({ court }) => {
               style={{
                 fontWeight: 800,
                 fontSize: "1.1rem",
-                color: "#00897B",
+                color: "var(--primary)",
               }}
             >
               {court.pricePerHour.toLocaleString()}đ/giờ
@@ -118,9 +118,9 @@ export const CourtCard: React.FC<CourtCardProps> = ({ court }) => {
           </div>
           <button
             onClick={handleBooking}
-            className="px-5 py-2 rounded-full text-white text-sm transition-all hover:shadow-lg hover:scale-105"
+            className="px-5 py-2 rounded-full text-primary-foreground text-sm transition-all hover:shadow-lg hover:scale-105"
             style={{
-              background: "linear-gradient(135deg, #00C896, #00897B)",
+              background: "var(--primary)",
               fontWeight: 600,
             }}
           >

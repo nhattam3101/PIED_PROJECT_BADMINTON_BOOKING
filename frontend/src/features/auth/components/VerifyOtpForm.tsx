@@ -42,8 +42,8 @@ export const VerifyOtpForm: React.FC<VerifyOtpFormProps> = ({ email }) => {
       <Button
         onClick={handleSubmit}
         disabled={verifyMutation.isPending}
-        className="w-full h-14 rounded-2xl text-white font-extrabold text-lg shadow-lg hover:shadow-[#00CE98]/40 transition-all duration-300 active:scale-[0.98] mb-6"
-        style={{ background: "linear-gradient(to right, #004E43, #00CE98)" }}
+        className="w-full h-14 rounded-2xl text-primary-foreground font-extrabold text-lg shadow-lg hover:shadow-primary/40 transition-all duration-300 active:scale-[0.98] mb-6"
+        style={{ background: "var(--primary)" }}
       >
         {verifyMutation.isPending ? "Đang xác thực..." : "Xác nhận ngay"}
       </Button>

@@ -6,7 +6,7 @@ export function AppMockup() {
       className="relative py-24 overflow-hidden"
       style={{
         background:
-          "linear-gradient(135deg, #004D40 0%, #00695C 40%, #00897B 100%)",
+          "var(--court)",
       }}
     >
       {/* Decorative wave */}
@@ -19,7 +19,7 @@ export function AppMockup() {
       >
         <path
           d="M0 80 C360 0, 720 40, 1080 10 C1260 -5, 1380 20, 1440 0 L1440 80 Z"
-          fill="white"
+          fill="var(--primary-foreground)"
         />
       </svg>
       <svg
@@ -31,28 +31,28 @@ export function AppMockup() {
       >
         <path
           d="M0 0 C360 80, 720 40, 1080 70 C1260 85, 1380 60, 1440 80 L1440 0 Z"
-          fill="white"
+          fill="var(--primary-foreground)"
         />
       </svg>
 
       {/* Blob decorations */}
       <div
         className="absolute top-20 left-10 w-64 h-64 rounded-full opacity-10"
-        style={{ background: "#00C896", filter: "blur(60px)" }}
+        style={{ background: "var(--primary)", filter: "blur(60px)" }}
       />
       <div
         className="absolute bottom-20 right-10 w-80 h-80 rounded-full opacity-10"
-        style={{ background: "#26D0CE", filter: "blur(80px)" }}
+        style={{ background: "var(--shuttle)", filter: "blur(80px)" }}
       />
 
       <div className="relative container-landing flex flex-col lg:flex-row items-center gap-16">
         {/* Left: Text */}
-        <div className="flex-1 text-white">
+        <div className="flex-1 text-cream">
           <div
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
             style={{
-              background: "rgba(255,255,255,0.15)",
-              border: "1px solid rgba(255,255,255,0.25)",
+              background: "color-mix(in srgb, var(--cream) 15%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--cream) 25%, transparent)",
             }}
           >
             <span style={{ fontWeight: 600, fontSize: "0.85rem" }}>
@@ -70,12 +70,12 @@ export function AppMockup() {
           >
             Đặt sân mọi lúc, mọi nơi
             <br />
-            <span style={{ color: "#80DEEA" }}>ngay trên điện thoại!</span>
+            <span style={{ color: "var(--shuttle)" }}>ngay trên điện thoại!</span>
           </h2>
 
           <p
             style={{
-              color: "rgba(255,255,255,0.8)",
+              color: "color-mix(in srgb, var(--cream) 80%, transparent)",
               lineHeight: 1.8,
               fontSize: "1.05rem",
               maxWidth: "440px",
@@ -96,12 +96,12 @@ export function AppMockup() {
               <li key={i} className="flex items-center gap-3">
                 <div
                   className="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
-                  style={{ background: "#00C896" }}
+                  style={{ background: "var(--primary)" }}
                 >
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                     <path
                       d="M2 6L5 9L10 3"
-                      stroke="white"
+                      stroke="var(--primary-foreground)"
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -109,7 +109,7 @@ export function AppMockup() {
                   </svg>
                 </div>
                 <span
-                  style={{ color: "rgba(255,255,255,0.9)", fontWeight: 500 }}
+                  style={{ color: "color-mix(in srgb, var(--cream) 90%, transparent)", fontWeight: 500 }}
                 >
                   {item}
                 </span>
@@ -122,37 +122,37 @@ export function AppMockup() {
             <button
               className="flex items-center gap-3 px-6 py-3 rounded-2xl transition-all hover:scale-105"
               style={{
-                background: "rgba(255,255,255,0.15)",
-                border: "1px solid rgba(255,255,255,0.3)",
+                background: "color-mix(in srgb, var(--cream) 15%, transparent)",
+                border: "1px solid color-mix(in srgb, var(--cream) 30%, transparent)",
                 backdropFilter: "blur(10px)",
               }}
             >
               <span style={{ fontSize: "1.8rem" }}>🍎</span>
               <div className="text-left">
                 <p
-                  style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.7)" }}
+                  style={{ fontSize: "0.7rem", color: "color-mix(in srgb, var(--cream) 70%, transparent)" }}
                 >
                   Tải về trên
                 </p>
-                <p style={{ fontWeight: 700, color: "white" }}>App Store</p>
+                <p style={{ fontWeight: 700, color: "var(--cream)" }}>App Store</p>
               </div>
             </button>
             <button
               className="flex items-center gap-3 px-6 py-3 rounded-2xl transition-all hover:scale-105"
               style={{
-                background: "rgba(255,255,255,0.15)",
-                border: "1px solid rgba(255,255,255,0.3)",
+                background: "color-mix(in srgb, var(--cream) 15%, transparent)",
+                border: "1px solid color-mix(in srgb, var(--cream) 30%, transparent)",
                 backdropFilter: "blur(10px)",
               }}
             >
               <span style={{ fontSize: "1.8rem" }}>🤖</span>
               <div className="text-left">
                 <p
-                  style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.7)" }}
+                  style={{ fontSize: "0.7rem", color: "color-mix(in srgb, var(--cream) 70%, transparent)" }}
                 >
                   Tải về trên
                 </p>
-                <p style={{ fontWeight: 700, color: "white" }}>Google Play</p>
+                <p style={{ fontWeight: 700, color: "var(--cream)" }}>Google Play</p>
               </div>
             </button>
           </div>
@@ -165,7 +165,7 @@ export function AppMockup() {
             className="absolute inset-0 rounded-full"
             style={{
               background:
-                "radial-gradient(circle at center, rgba(0,200,150,0.3), transparent 70%)",
+                "radial-gradient(circle at center, color-mix(in srgb, var(--primary) 30%, transparent), transparent 70%)",
               filter: "blur(30px)",
             }}
           />
@@ -175,14 +175,14 @@ export function AppMockup() {
             <div
               className="relative rounded-[3rem] overflow-hidden shadow-2xl"
               style={{
-                border: "10px solid rgba(255,255,255,0.2)",
-                background: "#fff",
+                border: "10px solid color-mix(in srgb, var(--cream) 20%, transparent)",
+                background: "var(--card)",
               }}
             >
               {/* Status bar */}
               <div
                 style={{
-                  background: "#00897B",
+                  background: "var(--primary)",
                   padding: "12px 20px",
                   display: "flex",
                   justifyContent: "space-between",
@@ -191,7 +191,7 @@ export function AppMockup() {
               >
                 <span
                   style={{
-                    color: "white",
+                    color: "var(--cream)",
                     fontSize: "0.75rem",
                     fontWeight: 600,
                   }}
@@ -199,16 +199,16 @@ export function AppMockup() {
                   9:41
                 </span>
                 <div className="flex gap-1">
-                  <div className="w-1 h-3 rounded-sm bg-white/80" />
-                  <div className="w-1 h-3 rounded-sm bg-white/60" />
-                  <div className="w-1 h-3 rounded-sm bg-white/40" />
+                  <div className="w-1 h-3 rounded-sm bg-cream/80" />
+                  <div className="w-1 h-3 rounded-sm bg-cream/60" />
+                  <div className="w-1 h-3 rounded-sm bg-cream/40" />
                 </div>
               </div>
 
               {/* App UI */}
               <div
                 style={{
-                  background: "#f8fffe",
+                  background: "var(--muted)",
                   minHeight: "480px",
                   padding: "16px",
                   position: "relative",
@@ -217,14 +217,14 @@ export function AppMockup() {
                 {/* App header */}
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <p style={{ fontSize: "0.7rem", color: "#9ca3af" }}>
+                    <p style={{ fontSize: "0.7rem", color: "var(--muted-foreground)" }}>
                       Xin chào, Minh Tuấn 👋
                     </p>
                     <p
                       style={{
                         fontWeight: 700,
                         fontSize: "0.95rem",
-                        color: "#1a1a2e",
+                        color: "var(--foreground)",
                       }}
                     >
                       Đặt sân hôm nay?
@@ -232,7 +232,7 @@ export function AppMockup() {
                   </div>
                   <div
                     className="w-8 h-8 rounded-full overflow-hidden"
-                    style={{ border: "2px solid #00C896" }}
+                    style={{ border: "2px solid var(--primary)" }}
                   >
                     <ImageWithFallback
                       src="https://images.unsplash.com/photo-1659081463572-4c5903a309e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=100"
@@ -245,20 +245,20 @@ export function AppMockup() {
                 {/* Search bar */}
                 <div
                   className="flex items-center gap-2 px-3 py-2 rounded-xl mb-4"
-                  style={{ background: "white", border: "1px solid #e5e7eb" }}
+                  style={{ background: "var(--card)", border: "1px solid var(--border)" }}
                 >
                   <svg
                     width="14"
                     height="14"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#9ca3af"
+                    stroke="var(--muted-foreground)"
                     strokeWidth="2"
                   >
                     <circle cx="11" cy="11" r="8" />
                     <path d="M21 21l-4.35-4.35" />
                   </svg>
-                  <span style={{ color: "#9ca3af", fontSize: "0.75rem" }}>
+                  <span style={{ color: "var(--muted-foreground)", fontSize: "0.75rem" }}>
                     Tìm sân gần bạn...
                   </span>
                 </div>
@@ -272,9 +272,9 @@ export function AppMockup() {
                       style={{
                         background:
                           i === 0
-                            ? "linear-gradient(135deg, #00C896, #00897B)"
-                            : "#f3f4f6",
-                        color: i === 0 ? "white" : "#6b7280",
+                            ? "var(--primary)"
+                            : "var(--muted)",
+                        color: i === 0 ? "var(--primary-foreground)" : "var(--muted-foreground)",
                         fontWeight: 600,
                       }}
                     >
@@ -289,28 +289,28 @@ export function AppMockup() {
                     name: "Sân Tân Bình",
                     price: "80K/giờ",
                     rating: "4.9",
-                    color: "#00C896",
+                    color: "var(--primary)",
                   },
                   {
                     name: "Sân Phú Mỹ Hưng",
                     price: "100K/giờ",
                     rating: "4.8",
-                    color: "#26D0CE",
+                    color: "var(--shuttle-ink)",
                   },
                 ].map((court, i) => (
                   <div
                     key={i}
                     className="mb-3 p-3 rounded-xl"
                     style={{
-                      background: "white",
-                      border: "1px solid rgba(0,0,0,0.06)",
+                      background: "var(--card)",
+                      border: "1px solid color-mix(in srgb, var(--ink) 6%, transparent)",
                     }}
                   >
                     <div className="flex items-center gap-3">
                       <div
                         className="w-12 h-12 rounded-xl flex items-center justify-center"
                         style={{
-                          background: `${court.color}20`,
+                          background: `color-mix(in srgb, ${court.color} 13%, transparent)`,
                           fontSize: "1.4rem",
                         }}
                       >
@@ -321,7 +321,7 @@ export function AppMockup() {
                           style={{
                             fontWeight: 700,
                             fontSize: "0.8rem",
-                            color: "#1a1a2e",
+                            color: "var(--foreground)",
                           }}
                         >
                           {court.name}
@@ -341,7 +341,7 @@ export function AppMockup() {
                           style={{
                             fontSize: "0.7rem",
                             fontWeight: 700,
-                            color: "#1a1a2e",
+                            color: "var(--foreground)",
                           }}
                         >
                           ⭐ {court.rating}
@@ -355,8 +355,8 @@ export function AppMockup() {
                 <div
                   className="absolute bottom-0 left-0 right-0 flex justify-around py-3 px-4"
                   style={{
-                    background: "white",
-                    borderTop: "1px solid #f3f4f6",
+                    background: "var(--card)",
+                    borderTop: "1px solid var(--muted)",
                   }}
                 >
                   {["🏠", "🔍", "📅", "👤"].map((icon, i) => (
@@ -365,7 +365,7 @@ export function AppMockup() {
                       {i === 0 && (
                         <div
                           className="w-1 h-1 rounded-full mt-1"
-                          style={{ background: "#00C896" }}
+                          style={{ background: "var(--primary)" }}
                         />
                       )}
                     </div>

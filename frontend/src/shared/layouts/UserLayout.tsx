@@ -29,8 +29,8 @@ export function UserLayout() {
       {/* ─── Footer ─────────────────────────────────────── */}
       {!hideHeaderFooter && (
         <footer
-          style={{ background: "linear-gradient(180deg, #0B2421 0%, #05100E 100%)" }}
-          className="text-white pt-20 pb-10 border-t border-emerald-900/30"
+          style={{ background: "var(--sidebar)" }}
+          className="text-sidebar-foreground pt-20 pb-10 border-t border-court-deep/30"
         >
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
@@ -38,9 +38,9 @@ export function UserLayout() {
               <div className="md:col-span-1">
                 <div className="flex items-center gap-2 mb-6">
                   <div
-                    className="w-11 h-11 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20"
+                    className="w-11 h-11 rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20"
                     style={{
-                      background: "linear-gradient(135deg, #00C896, #00897B)",
+                      background: "var(--primary)",
                     }}
                   >
                     <span style={{ fontSize: "1.3rem" }}>🏸</span>
@@ -49,7 +49,7 @@ export function UserLayout() {
                     style={{
                       fontSize: "1.5rem",
                       fontWeight: 800,
-                      color: "#FFFFFF",
+                      color: "var(--sidebar-foreground)",
                       letterSpacing: "-0.5px"
                     }}
                   >
@@ -57,7 +57,7 @@ export function UserLayout() {
                   </span>
                 </div>
                 <p
-                  className="text-emerald-100/50"
+                  className="text-cream/70"
                   style={{
                     fontSize: "0.95rem",
                     lineHeight: 1.8,
@@ -70,9 +70,9 @@ export function UserLayout() {
                   {["📘", "📸", "🐦", "📺"].map((icon, i) => (
                     <div
                       key={i}
-                      className="w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all hover:bg-emerald-500/20 hover:scale-110 border border-white/5"
+                      className="w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all hover:bg-sidebar-accent hover:scale-110 border border-cream/5"
                       style={{
-                        background: "rgba(255,255,255,0.03)",
+                        background: "color-mix(in srgb, var(--cream) 3%, transparent)",
                         fontSize: "1.1rem",
                       }}
                     >
@@ -114,7 +114,7 @@ export function UserLayout() {
               ].map((col, i) => (
                 <div key={i}>
                   <h4
-                    className="text-white font-bold mb-6 text-base tracking-tight"
+                    className="text-sidebar-foreground font-bold mb-6 text-base tracking-tight"
                   >
                     {col.title}
                   </h4>
@@ -123,7 +123,7 @@ export function UserLayout() {
                       <li key={j}>
                         <a
                           href="#"
-                          className="text-emerald-100/40 hover:text-emerald-400 transition-all duration-300 text-sm font-medium inline-block hover:translate-x-1"
+                          className="text-cream/70 hover:text-shuttle transition-all duration-300 text-sm font-medium inline-block hover:translate-x-1"
                         >
                           {link}
                         </a>
@@ -136,18 +136,18 @@ export function UserLayout() {
 
             {/* Divider */}
             <div
-              className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-6"
+              className="border-t border-cream/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-6"
             >
-              <p className="text-emerald-100/30 text-sm font-medium">
+              <p className="text-cream/60 text-sm font-medium">
                 © 2025 RallyHub. All rights reserved. Made with 🏸 in Vietnam.
               </p>
               <div className="flex items-center gap-4">
                 <span
                   className="px-4 py-1.5 rounded-xl text-xs font-bold"
                   style={{
-                    background: "rgba(0,200,150,0.1)",
-                    color: "#00C896",
-                    border: "1px solid rgba(0,200,150,0.15)",
+                    background: "color-mix(in srgb, var(--shuttle) 10%, transparent)",
+                    color: "var(--shuttle)",
+                    border: "1px solid color-mix(in srgb, var(--shuttle) 15%, transparent)",
                   }}
                 >
                   🇻🇳 Việt Nam
@@ -155,9 +155,9 @@ export function UserLayout() {
                 <span
                   className="px-4 py-1.5 rounded-xl text-xs font-bold"
                   style={{
-                    background: "rgba(255,255,255,0.03)",
-                    color: "rgba(255,255,255,0.3)",
-                    border: "1px solid rgba(255,255,255,0.05)",
+                    background: "color-mix(in srgb, var(--cream) 3%, transparent)",
+                    color: "color-mix(in srgb, var(--cream) 60%, transparent)",
+                    border: "1px solid color-mix(in srgb, var(--cream) 5%, transparent)",
                   }}
                 >
                   v3.0.0

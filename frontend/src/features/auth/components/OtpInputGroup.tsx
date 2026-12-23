@@ -24,7 +24,7 @@ export const OtpInputGroup: React.FC<OtpInputGroupProps> = ({
           onChange={(e) => onChange(index, e.target.value)}
           onKeyDown={(e) => onKeyDown(index, e)}
           onPaste={onPaste}
-          className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-black text-[#004E43] bg-white border-2 border-[#E5E7EB] rounded-2xl focus:border-[#00CE98] focus:ring-4 focus:ring-[#00CE98]/10 transition-all outline-none shadow-sm"
+          className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-black text-primary bg-card border-2 border-border rounded-2xl focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none shadow-sm"
           maxLength={1}
           autoComplete="one-time-code"
         />

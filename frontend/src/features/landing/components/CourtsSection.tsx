@@ -11,7 +11,7 @@ const courts = [
     available: "Còn 3 sân trống",
     img: "https://images.unsplash.com/photo-1775993167284-8e6a6e56ab69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHBiYWRtaW50b24lMjBjb3VydCUyMGluZG9vciUyMHNwb3J0c3xlbnwxfHx8fDE3NzY3MDE4Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
     tag: "Nổi bật",
-    tagColor: "#00C896",
+    tagColor: "var(--primary)",
   },
   {
     id: "2",
@@ -23,7 +23,7 @@ const courts = [
     available: "Còn 5 sân trống",
     img: "https://images.unsplash.com/photo-1614058585449-0aceebe022cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYWRtaW50b24lMjBzaHV0dGxlY29jayUyMHNtYXNofGVufDF8fHx8MTc3NjcwMTgzMXww&ixlib=rb-4.1.0&q=80&w=1080",
     tag: "Cao cấp",
-    tagColor: "#FFB300",
+    tagColor: "var(--shuttle)",
   },
   {
     id: "3",
@@ -35,13 +35,13 @@ const courts = [
     available: "Còn 2 sân trống",
     img: "https://images.unsplash.com/photo-1771909720886-a90afd1b37f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbmRvb3IlMjBzcG9ydHMlMjBmYWNpbGl0eSUyMGxpZ2h0aW5nfGVufDF8fHx8MTc3NjcwMTgzNHww&ixlib=rb-4.1.0&q=80&w=1080",
     tag: "Giá tốt",
-    tagColor: "#4CAF50",
+    tagColor: "var(--success)",
   },
 ];
 
 export function CourtsSection() {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-card">
       <div className="container-landing">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
@@ -49,13 +49,13 @@ export function CourtsSection() {
             <div
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4"
               style={{
-                background: "rgba(0,200,150,0.1)",
-                border: "1px solid rgba(0,200,150,0.2)",
+                background: "color-mix(in srgb, var(--primary) 10%, transparent)",
+                border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)",
               }}
             >
               <span
                 style={{
-                  color: "#00897B",
+                  color: "var(--primary)",
                   fontWeight: 600,
                   fontSize: "0.85rem",
                 }}
@@ -67,7 +67,7 @@ export function CourtsSection() {
               style={{
                 fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)",
                 fontWeight: 800,
-                color: "#1a1a2e",
+                color: "var(--foreground)",
                 lineHeight: 1.3,
               }}
             >
@@ -78,8 +78,8 @@ export function CourtsSection() {
           <button
             className="text-sm px-6 py-3 rounded-full transition-all hover:shadow-md"
             style={{
-              border: "2px solid #00C896",
-              color: "#00897B",
+              border: "2px solid var(--primary)",
+              color: "var(--primary)",
               fontWeight: 600,
             }}
           >

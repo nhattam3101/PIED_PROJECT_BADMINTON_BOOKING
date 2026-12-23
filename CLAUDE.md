@@ -6,6 +6,8 @@
 - Chỉ code trong `frontend/`. `backend/` trong repo này là bản V1 cũ: không đọc làm chuẩn, không sửa.
 - Backend thật là repo `badminton-booking/badminton-booking-be` (.NET 8), chỉ đọc. Đường dẫn trên máy: `../badminton-booking-be` (không thấy thì hỏi người dùng).
 - Cần đổi API thì viết đề xuất cho team BE, không tự sửa BE.
+- BE (badminton-booking-be) tuyệt đối chỉ đọc: không sửa, tạo, xóa file; không checkout, pull, merge, stash, commit, push. Chỉ được git fetch, git show, git grep, git ls-tree. BE có lỗi hoặc thiếu API thì ghi vào docs/be-requests.md trong repo FE, không tự sửa BE.
+- FE không bắt buộc theo FE cũ: được thay layout, component, cấu trúc feature khi có lý do rõ và nằm trong phạm vi task. Phải khớp API của BE và bảng màu trong frontend/.impeccable.md.
 
 ## Thứ tự ưu tiên khi các chỉ dẫn mâu thuẫn
 1. Yêu cầu của người dùng trong phiên.

@@ -47,24 +47,24 @@ export const LoginForm = () => {
         <div className="space-y-1.5">
           <Label 
             htmlFor="email" 
-            className="text-xs md:text-sm font-bold text-[#374151] ml-1 uppercase tracking-wider"
+            className="text-xs md:text-sm font-bold text-foreground ml-1 uppercase tracking-wider"
           >
             Địa chỉ Email
           </Label>
           <div className="relative group">
-            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 text-[#9CA3AF] group-focus-within:text-[#00CE98] transition-colors" />
+            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
             <Input 
               {...register("email")}
               id="email" 
               type="email"
               placeholder="example@rallyhub.com" 
-              className={`h-11 md:h-12 pl-11 md:pl-12 rounded-xl border-[#E5E7EB] bg-white focus:ring-2 focus:ring-[#00CE98]/20 focus:border-[#00CE98] transition-all text-sm md:text-base shadow-sm ${
-                errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""
+              className={`h-11 md:h-12 pl-11 md:pl-12 rounded-xl border-border bg-card focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm md:text-base shadow-sm ${
+                errors.email ? "border-destructive focus:border-destructive focus:ring-destructive/20" : ""
               }`}
             />
           </div>
           {errors.email && (
-            <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{errors.email.message}</p>
+            <p className="text-destructive text-xs mt-1 ml-1 font-medium">{errors.email.message}</p>
           )}
         </div>
 
@@ -72,26 +72,26 @@ export const LoginForm = () => {
           <div className="flex items-center justify-between ml-1">
             <Label 
               htmlFor="password" 
-              className="text-xs md:text-sm font-bold text-[#374151] uppercase tracking-wider"
+              className="text-xs md:text-sm font-bold text-foreground uppercase tracking-wider"
             >
               Mật khẩu
             </Label>
             <Link 
               to="/forgot-password" 
-              className="text-xs md:text-sm font-bold text-[#00CE98] hover:text-[#004E43] transition-colors"
+              className="text-xs md:text-sm font-bold text-primary hover:text-primary transition-colors"
             >
               Quên mật khẩu?
             </Link>
           </div>
           <div className="relative group">
-            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 text-[#9CA3AF] group-focus-within:text-[#00CE98] transition-colors" />
+            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
             <Input 
               {...register("password")}
               id="password" 
               type={showPassword ? "text" : "password"} 
               placeholder="••••••••" 
-              className={`h-11 md:h-12 pl-11 md:pl-12 pr-11 md:pr-12 rounded-xl border-[#E5E7EB] bg-white focus:ring-2 focus:ring-[#00CE98]/20 focus:border-[#00CE98] transition-all text-sm md:text-base shadow-sm ${
-                errors.password ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""
+              className={`h-11 md:h-12 pl-11 md:pl-12 pr-11 md:pr-12 rounded-xl border-border bg-card focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm md:text-base shadow-sm ${
+                errors.password ? "border-destructive focus:border-destructive focus:ring-destructive/20" : ""
               }`}
             />
             <Button 
@@ -99,13 +99,13 @@ export const LoginForm = () => {
               size="icon"
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#374151] hover:bg-transparent"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground hover:bg-transparent"
             >
               {showPassword ? <EyeOff className="w-4 h-4 md:w-5 md:h-5" /> : <Eye className="w-4 h-4 md:w-5 md:h-5" />}
             </Button>
           </div>
           {errors.password && (
-            <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{errors.password.message}</p>
+            <p className="text-destructive text-xs mt-1 ml-1 font-medium">{errors.password.message}</p>
           )}
         </div>
       </div>
@@ -113,34 +113,34 @@ export const LoginForm = () => {
       <Button 
         type="submit"
         disabled={isPending}
-        className="w-full h-12 md:h-13 rounded-xl text-white font-extrabold text-base md:text-lg shadow-lg hover:shadow-[#00CE98]/40 transition-all duration-300 active:scale-[0.98] relative overflow-hidden group"
-        style={{ background: "linear-gradient(to right, #004E43, #00CE98)" }}
+        className="w-full h-12 md:h-13 rounded-xl text-primary-foreground font-extrabold text-base md:text-lg shadow-lg hover:shadow-primary/40 transition-all duration-300 active:scale-[0.98] relative overflow-hidden group"
+        style={{ background: "var(--primary)" }}
       >
         <span className="relative z-10">{isPending ? "Đang xử lý..." : "Đăng Nhập"}</span>
-        <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
+        <div className="absolute inset-0 bg-card/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
       </Button>
 
       <div className="relative py-1">
         <div className="absolute inset-0 flex items-center">
-          <Separator className="bg-[#E5E7EB]" />
+          <Separator className="bg-border" />
         </div>
         <div className="relative flex justify-center text-[10px] uppercase">
-          <span className="bg-white/80 backdrop-blur-sm px-4 text-[#9CA3AF] font-bold tracking-[0.2em]">Hoặc</span>
+          <span className="bg-card/80 backdrop-blur-sm px-4 text-muted-foreground font-bold tracking-[0.2em]">Hoặc</span>
         </div>
       </div>
 
       <Button 
         variant="outline" 
         type="button"
-        className="w-full h-11 md:h-12 rounded-xl border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] shadow-sm flex items-center justify-center gap-3 transition-all duration-300"
+        className="w-full h-11 md:h-12 rounded-xl border-border bg-card hover:bg-muted shadow-sm flex items-center justify-center gap-3 transition-all duration-300"
       >
         <GoogleIcon />
-        <span className="font-bold text-[#374151] text-sm md:text-base">Đăng nhập với Google</span>
+        <span className="font-bold text-foreground text-sm md:text-base">Đăng nhập với Google</span>
       </Button>
       
-      <p className="text-center text-[#6B7280] font-medium text-xs md:text-sm pt-2">
+      <p className="text-center text-muted-foreground font-medium text-xs md:text-sm pt-2">
         Chưa có tài khoản?{" "}
-        <Link to="/register" className="text-[#00CE98] font-bold hover:underline">Tạo tài khoản ngay</Link>
+        <Link to="/register" className="text-primary font-bold hover:underline">Tạo tài khoản ngay</Link>
       </p>
     </form>
   );

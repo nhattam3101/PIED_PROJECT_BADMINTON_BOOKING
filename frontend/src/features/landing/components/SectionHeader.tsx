@@ -18,12 +18,12 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       <div
         className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4"
         style={{
-          background: "rgba(0,200,150,0.1)",
-          border: "1px solid rgba(0,200,150,0.2)",
+          background: "color-mix(in srgb, var(--primary) 10%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)",
         }}
       >
         <span
-          style={{ color: "#00897B", fontWeight: 600, fontSize: "0.85rem" }}
+          style={{ color: "var(--primary)", fontWeight: 600, fontSize: "0.85rem" }}
         >
           {badge}
         </span>
@@ -32,7 +32,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         style={{
           fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)",
           fontWeight: 800,
-          color: "#1a1a2e",
+          color: "var(--foreground)",
           lineHeight: 1.3,
         }}
       >
@@ -41,7 +41,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       {subtitle && (
         <p
           style={{
-            color: "#6b7280",
+            color: "var(--muted-foreground)",
             marginTop: "12px",
             fontSize: "1.05rem",
             maxWidth: centered ? "520px" : "100%",

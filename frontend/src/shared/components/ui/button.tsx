@@ -10,20 +10,20 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[#00897B] text-white hover:bg-[#00897B]/90 shadow-sm",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         destructive_outline:
-          "bg-[#FEF2F2] text-[#DC2626] border-[1.5px] border-[#FECACA] hover:bg-red-50",
+          "bg-destructive/10 text-destructive border-[1.5px] border-destructive/30 hover:bg-destructive/10",
         outline:
-          "border border-[#E5E7EB] bg-white hover:bg-gray-50 text-gray-700 shadow-sm",
+          "border border-border bg-card hover:bg-muted text-foreground shadow-sm",
         secondary:
-          "bg-gray-100 text-gray-700 hover:bg-gray-200",
-        ghost: "hover:bg-gray-100 text-gray-600",
-        ghost_primary: "text-[#00897B] hover:bg-[#00897B]/10 font-semibold",
+          "bg-muted text-foreground hover:bg-border",
+        ghost: "hover:bg-muted text-muted-foreground",
+        ghost_primary: "text-primary hover:bg-primary/10 font-semibold",
         link: "text-primary underline-offset-4 hover:underline",
-        gradient: "bg-gradient-to-r from-[#00C896] to-[#00897B] text-white hover:opacity-90 hover:shadow-lg hover:scale-[1.02] transition-all duration-200",
-        gradient_dark: "bg-gradient-to-r from-[#004E43] to-[#00CE98] text-white hover:shadow-lg hover:shadow-[#00CE98]/40 active:scale-[0.98] transition-all duration-300",
+        gradient: "bg-primary text-primary-foreground hover:opacity-90 hover:shadow-lg hover:scale-[1.02] transition-all duration-200",
+        gradient_dark: "bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/40 active:scale-[0.98] transition-all duration-300",
       },
       size: {
         default: "h-10 px-4 py-2",

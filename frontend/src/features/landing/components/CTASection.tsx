@@ -6,7 +6,7 @@ export function CTASection() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(135deg, #00C896 0%, #00897B 50%, #004D40 100%)",
+            "var(--court)",
         }}
       />
 
@@ -20,18 +20,18 @@ export function CTASection() {
       >
         <path
           d="M0 80 C360 0, 720 40, 1080 20 C1260 8, 1380 30, 1440 0 L1440 80 Z"
-          fill="white"
+          fill="var(--primary-foreground)"
         />
       </svg>
 
       {/* Floating orbs */}
       <div
         className="absolute top-10 left-10 w-40 h-40 rounded-full"
-        style={{ background: "rgba(255,255,255,0.05)", filter: "blur(20px)" }}
+        style={{ background: "color-mix(in srgb, var(--cream) 5%, transparent)", filter: "blur(20px)" }}
       />
       <div
         className="absolute bottom-10 right-20 w-64 h-64 rounded-full"
-        style={{ background: "rgba(0,0,0,0.1)", filter: "blur(40px)" }}
+        style={{ background: "color-mix(in srgb, var(--ink) 10%, transparent)", filter: "blur(40px)" }}
       />
 
       {/* Shuttlecock pattern */}
@@ -50,12 +50,12 @@ export function CTASection() {
         </div>
       ))}
 
-      <div className="relative max-w-4xl mx-auto px-6 text-center text-white">
+      <div className="relative max-w-4xl mx-auto px-6 text-center text-cream">
         <div
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
           style={{
-            background: "rgba(255,255,255,0.15)",
-            border: "1px solid rgba(255,255,255,0.25)",
+            background: "color-mix(in srgb, var(--cream) 15%, transparent)",
+            border: "1px solid color-mix(in srgb, var(--cream) 25%, transparent)",
           }}
         >
           <span className="animate-bounce">🎉</span>
@@ -74,12 +74,12 @@ export function CTASection() {
         >
           Sẵn sàng chinh phục
           <br />
-          <span style={{ color: "#80DEEA" }}>sân cầu lông chưa? 🏸</span>
+          <span style={{ color: "var(--shuttle)" }}>sân cầu lông chưa? 🏸</span>
         </h2>
 
         <p
           style={{
-            color: "rgba(255,255,255,0.85)",
+            color: "color-mix(in srgb, var(--cream) 85%, transparent)",
             fontSize: "1.1rem",
             lineHeight: 1.8,
             maxWidth: "540px",
@@ -94,8 +94,8 @@ export function CTASection() {
           <button
             className="px-10 py-4 rounded-full transition-all duration-300 hover:shadow-2xl hover:scale-105"
             style={{
-              background: "white",
-              color: "#00897B",
+              background: "var(--cream)",
+              color: "var(--court)",
               fontWeight: 800,
               fontSize: "1.05rem",
             }}
@@ -105,9 +105,9 @@ export function CTASection() {
           <button
             className="px-10 py-4 rounded-full transition-all duration-300 hover:scale-105"
             style={{
-              background: "rgba(255,255,255,0.15)",
-              border: "2px solid rgba(255,255,255,0.5)",
-              color: "white",
+              background: "color-mix(in srgb, var(--cream) 15%, transparent)",
+              border: "2px solid color-mix(in srgb, var(--cream) 50%, transparent)",
+              color: "var(--cream)",
               fontWeight: 700,
               fontSize: "1.05rem",
             }}
@@ -118,7 +118,7 @@ export function CTASection() {
 
         <p
           style={{
-            color: "rgba(255,255,255,0.6)",
+            color: "color-mix(in srgb, var(--cream) 60%, transparent)",
             fontSize: "0.82rem",
             marginTop: "20px",
           }}

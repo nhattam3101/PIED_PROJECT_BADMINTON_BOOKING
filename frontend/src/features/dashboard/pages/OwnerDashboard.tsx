@@ -33,14 +33,14 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
     <div
-      className="bg-white rounded-xl px-3 py-2 shadow-lg"
-      style={{ border: "1px solid #e5e7eb" }}
+      className="bg-card rounded-xl px-3 py-2 shadow-lg"
+      style={{ border: "1px solid var(--border)" }}
     >
       <p
         style={{
           fontSize: "0.75rem",
           fontWeight: 700,
-          color: "#1a1a2e",
+          color: "var(--foreground)",
           marginBottom: "4px",
         }}
       >
@@ -82,10 +82,10 @@ export function OwnerDashboard() {
     <div className="p-4 sm:p-6 max-w-7xl mx-auto">
       {/* Header */}
       <div className="mb-6">
-        <h1 style={{ fontWeight: 800, fontSize: "1.4rem", color: "#1a1a2e" }}>
+        <h1 style={{ fontWeight: 800, fontSize: "1.4rem", color: "var(--foreground)" }}>
           Dashboard 📊
         </h1>
-        <p style={{ color: "#9ca3af", fontSize: "0.85rem" }}>
+        <p style={{ color: "var(--muted-foreground)", fontSize: "0.85rem" }}>
           Tổng quan hoạt động •{" "}
           {new Date().toLocaleDateString("vi-VN", {
             weekday: "long",
@@ -102,55 +102,55 @@ export function OwnerDashboard() {
           value={`${(totalRevenue / 1000000).toFixed(1)}M đ`}
           sub="+12% so với tháng trước"
           trend={true}
-          icon={<TrendingUp size={18} style={{ color: "#00897B" }} />}
-          color="#00897B"
+          icon={<TrendingUp size={18} style={{ color: "var(--primary)" }} />}
+          color="var(--primary)"
         />
         <StatCard
           label="Tổng lượt đặt"
           value={totalBookings}
           sub="+8% so với tuần trước"
           trend={true}
-          icon={<Calendar size={18} style={{ color: "#6366F1" }} />}
-          color="#6366F1"
+          icon={<Calendar size={18} style={{ color: "var(--primary)" }} />}
+          color="var(--primary)"
         />
         <StatCard
           label="Lượt đặt hôm nay"
           value={todayBookings.length}
           sub="Đang diễn ra"
-          icon={<Clock size={18} style={{ color: "#F59E0B" }} />}
-          color="#F59E0B"
+          icon={<Clock size={18} style={{ color: "var(--warning)" }} />}
+          color="var(--warning)"
         />
         <StatCard
           label="Đánh giá TB"
           value={`${avgRating} ⭐`}
           sub={`Từ ${OWNER_REVIEWS.length} đánh giá`}
-          icon={<Star size={18} style={{ color: "#EF4444" }} />}
-          color="#EF4444"
+          icon={<Star size={18} style={{ color: "var(--destructive)" }} />}
+          color="var(--destructive)"
         />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
         {/* Revenue chart */}
         <div
-          className="lg:col-span-2 bg-white rounded-2xl p-5"
-          style={{ border: "1px solid rgba(0,0,0,0.06)" }}
+          className="lg:col-span-2 bg-card rounded-2xl p-5"
+          style={{ border: "1px solid color-mix(in srgb, var(--ink) 6%, transparent)" }}
         >
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3
                 style={{
                   fontWeight: 700,
-                  color: "#1a1a2e",
+                  color: "var(--foreground)",
                   fontSize: "0.95rem",
                 }}
               >
                 Doanh thu
               </h3>
-              <p style={{ fontSize: "0.75rem", color: "#9ca3af" }}>
+              <p style={{ fontSize: "0.75rem", color: "var(--muted-foreground)" }}>
                 Theo {period.toLowerCase()}
               </p>
             </div>
-            <div className="flex gap-1 bg-gray-100 p-1 rounded-xl">
+            <div className="flex gap-1 bg-muted p-1 rounded-xl">
               {PERIOD_OPTS.map((p) => (
                 <Button
                   key={p}
@@ -158,10 +158,10 @@ export function OwnerDashboard() {
                   onClick={() => setPeriod(p)}
                   className="px-3 py-1 rounded-lg text-xs font-semibold transition h-auto hover:bg-transparent"
                   style={{
-                    background: period === p ? "white" : "transparent",
-                    color: period === p ? "#00897B" : "#6b7280",
+                    background: period === p ? "var(--card)" : "transparent",
+                    color: period === p ? "var(--primary)" : "var(--muted-foreground)",
                     boxShadow:
-                      period === p ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
+                      period === p ? "0 1px 3px color-mix(in srgb, var(--ink) 10%, transparent)" : "none",
                   }}
                 >
                   {p}
@@ -173,19 +173,19 @@ export function OwnerDashboard() {
             <AreaChart data={revenueData}>
               <defs>
                 <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#00C896" stopOpacity={0.2} />
-                  <stop offset="95%" stopColor="#00C896" stopOpacity={0} />
+                  <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.2} />
+                  <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--muted)" />
               <XAxis
                 dataKey="label"
-                tick={{ fontSize: 11, fill: "#9ca3af" }}
+                tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: "#9ca3af" }}
+                tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={(v) => `${v / 1000000}M`}
@@ -195,7 +195,7 @@ export function OwnerDashboard() {
                 type="monotone"
                 dataKey="revenue"
                 name="Doanh thu"
-                stroke="#00C896"
+                stroke="var(--primary)"
                 strokeWidth={2.5}
                 fill="url(#revGrad)"
               />
@@ -205,13 +205,13 @@ export function OwnerDashboard() {
 
         {/* Peak hours */}
         <div
-          className="bg-white rounded-2xl p-5"
-          style={{ border: "1px solid rgba(0,0,0,0.06)" }}
+          className="bg-card rounded-2xl p-5"
+          style={{ border: "1px solid color-mix(in srgb, var(--ink) 6%, transparent)" }}
         >
           <h3
             style={{
               fontWeight: 700,
-              color: "#1a1a2e",
+              color: "var(--foreground)",
               fontSize: "0.95rem",
               marginBottom: "4px",
             }}
@@ -221,7 +221,7 @@ export function OwnerDashboard() {
           <p
             style={{
               fontSize: "0.72rem",
-              color: "#9ca3af",
+              color: "var(--muted-foreground)",
               marginBottom: "14px",
             }}
           >
@@ -238,24 +238,24 @@ export function OwnerDashboard() {
                   <span
                     style={{
                       fontSize: "0.72rem",
-                      color: "#6b7280",
+                      color: "var(--muted-foreground)",
                       width: "36px",
                       flexShrink: 0,
                     }}
                   >
                     {h.time}
                   </span>
-                  <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all"
                       style={{
                         width: `${h.bookingRate}%`,
                         background:
                           h.bookingRate >= 85
-                            ? "linear-gradient(90deg,#EF4444,#FF6B35)"
+                            ? "var(--destructive)"
                             : h.bookingRate >= 65
-                              ? "linear-gradient(90deg,#F59E0B,#FFB300)"
-                              : "linear-gradient(90deg,#00C896,#00897B)",
+                              ? "var(--warning)"
+                              : "var(--primary)",
                       }}
                     />
                   </div>
@@ -263,7 +263,7 @@ export function OwnerDashboard() {
                     style={{
                       fontSize: "0.72rem",
                       fontWeight: 700,
-                      color: "#1a1a2e",
+                      color: "var(--foreground)",
                       width: "28px",
                       textAlign: "right",
                     }}
@@ -279,19 +279,19 @@ export function OwnerDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Court status today */}
         <div
-          className="bg-white rounded-2xl p-5"
-          style={{ border: "1px solid rgba(0,0,0,0.06)" }}
+          className="bg-card rounded-2xl p-5"
+          style={{ border: "1px solid color-mix(in srgb, var(--ink) 6%, transparent)" }}
         >
           <div className="flex items-center justify-between mb-4">
             <h3
-              style={{ fontWeight: 700, color: "#1a1a2e", fontSize: "0.95rem" }}
+              style={{ fontWeight: 700, color: "var(--foreground)", fontSize: "0.95rem" }}
             >
               Trạng thái sân hôm nay
             </h3>
             <Button
               variant="link"
               onClick={() => navigate("/owner/courts")}
-              style={{ fontSize: "0.75rem", color: "#00897B", fontWeight: 600 }}
+              style={{ fontSize: "0.75rem", color: "var(--primary)", fontWeight: 600 }}
               className="flex items-center gap-1 p-0 h-auto"
             >
               Xem tất cả <ChevronRight size={13} />
@@ -313,17 +313,17 @@ export function OwnerDashboard() {
                 <div
                   key={court.id}
                   onClick={() => navigate("/owner/courts")}
-                  className="flex items-center gap-3 p-3 rounded-xl cursor-pointer hover:bg-gray-50 transition"
+                  className="flex items-center gap-3 p-3 rounded-xl cursor-pointer hover:bg-muted transition"
                 >
                   <div
                     className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                     style={{
                       background:
                         rate >= 70
-                          ? "#EF4444"
+                          ? "var(--destructive)"
                           : rate >= 40
-                            ? "#F59E0B"
-                            : "#00C896",
+                            ? "var(--warning)"
+                            : "var(--primary)",
                     }}
                   />
                   <div className="flex-1 min-w-0">
@@ -331,13 +331,13 @@ export function OwnerDashboard() {
                       style={{
                         fontWeight: 600,
                         fontSize: "0.85rem",
-                        color: "#1a1a2e",
+                        color: "var(--foreground)",
                       }}
                       className="line-clamp-1"
                     >
                       {court.name}
                     </p>
-                    <p style={{ fontSize: "0.72rem", color: "#9ca3af" }}>
+                    <p style={{ fontSize: "0.72rem", color: "var(--muted-foreground)" }}>
                       {court.subCourts.length} sân con • {court.district}
                     </p>
                   </div>
@@ -346,12 +346,12 @@ export function OwnerDashboard() {
                       style={{
                         fontWeight: 700,
                         fontSize: "0.85rem",
-                        color: "#1a1a2e",
+                        color: "var(--foreground)",
                       }}
                     >
                       {rate}%
                     </p>
-                    <p style={{ fontSize: "0.68rem", color: "#9ca3af" }}>
+                    <p style={{ fontSize: "0.68rem", color: "var(--muted-foreground)" }}>
                       lấp đầy
                     </p>
                   </div>
@@ -363,19 +363,19 @@ export function OwnerDashboard() {
 
         {/* Latest reviews */}
         <div
-          className="bg-white rounded-2xl p-5"
-          style={{ border: "1px solid rgba(0,0,0,0.06)" }}
+          className="bg-card rounded-2xl p-5"
+          style={{ border: "1px solid color-mix(in srgb, var(--ink) 6%, transparent)" }}
         >
           <div className="flex items-center justify-between mb-4">
             <h3
-              style={{ fontWeight: 700, color: "#1a1a2e", fontSize: "0.95rem" }}
+              style={{ fontWeight: 700, color: "var(--foreground)", fontSize: "0.95rem" }}
             >
               Đánh giá gần đây ⭐
             </h3>
             <Button
               variant="link"
               onClick={() => navigate("/owner/feedback")}
-              style={{ fontSize: "0.75rem", color: "#00897B", fontWeight: 600 }}
+              style={{ fontSize: "0.75rem", color: "var(--primary)", fontWeight: 600 }}
               className="flex items-center gap-1 p-0 h-auto"
             >
               Xem tất cả <ChevronRight size={13} />
@@ -385,9 +385,9 @@ export function OwnerDashboard() {
             {OWNER_REVIEWS.slice(0, 4).map((r) => (
               <div key={r.id} className="flex gap-3">
                 <div
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-primary-foreground text-xs font-bold flex-shrink-0"
                   style={{
-                    background: `hsl(${r.avatar.charCodeAt(0) * 40}, 60%, 50%)`,
+                    background: "var(--primary)",
                   }}
                 >
                   {r.avatar}
@@ -398,7 +398,7 @@ export function OwnerDashboard() {
                       style={{
                         fontWeight: 600,
                         fontSize: "0.82rem",
-                        color: "#1a1a2e",
+                        color: "var(--foreground)",
                       }}
                     >
                       {r.customerName}
@@ -407,7 +407,7 @@ export function OwnerDashboard() {
                       {Array.from({ length: r.rating }).map((_, i) => (
                         <span
                           key={i}
-                          style={{ fontSize: "0.6rem", color: "#FFB300" }}
+                          style={{ fontSize: "0.6rem", color: "var(--shuttle-ink)" }}
                         >
                           ★
                         </span>
@@ -415,12 +415,12 @@ export function OwnerDashboard() {
                     </div>
                   </div>
                   <p
-                    style={{ fontSize: "0.75rem", color: "#6b7280" }}
+                    style={{ fontSize: "0.75rem", color: "var(--muted-foreground)" }}
                     className="line-clamp-1"
                   >
                     "{r.comment}"
                   </p>
-                  <p style={{ fontSize: "0.65rem", color: "#9ca3af" }}>
+                  <p style={{ fontSize: "0.65rem", color: "var(--muted-foreground)" }}>
                     {r.courtName} • {r.date}
                   </p>
                 </div>
@@ -433,17 +433,17 @@ export function OwnerDashboard() {
       {/* Alert */}
       <div
         className="mt-4 flex items-start gap-3 p-4 rounded-2xl"
-        style={{ background: "#FFF8E1", border: "1px solid #FDE68A" }}
+        style={{ background: "color-mix(in srgb, var(--warning) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning) 30%, transparent)" }}
       >
         <AlertCircle
           size={16}
-          style={{ color: "#F59E0B", flexShrink: 0, marginTop: "1px" }}
+          style={{ color: "var(--warning)", flexShrink: 0, marginTop: "1px" }}
         />
         <div>
-          <p style={{ fontWeight: 700, fontSize: "0.85rem", color: "#92400E" }}>
+          <p style={{ fontWeight: 700, fontSize: "0.85rem", color: "var(--warning)" }}>
             Sân A4 đang tắt hoạt động
           </p>
-          <p style={{ fontSize: "0.78rem", color: "#78350F" }}>
+          <p style={{ fontSize: "0.78rem", color: "var(--warning)" }}>
             Sân A4 hiện đang ở trạng thái inactive. Bật lại để nhận thêm đơn đặt
             sân.
           </p>
@@ -451,7 +451,7 @@ export function OwnerDashboard() {
         <Button
           onClick={() => navigate("/owner/courts")}
           className="ml-auto flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold h-auto"
-          style={{ background: "#F59E0B", color: "white" }}
+          style={{ background: "var(--warning)", color: "var(--background)" }}
         >
           Xem sân
         </Button>

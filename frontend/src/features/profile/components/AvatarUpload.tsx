@@ -48,12 +48,12 @@ export function AvatarUpload({ currentAvatar, initials, onAvatarChange }: Avatar
       <div className="relative">
         <div
           className="w-24 h-24 rounded-2xl overflow-hidden flex items-center justify-center"
-          style={{ background: avatar ? "transparent" : "linear-gradient(135deg,#00C896,#00897B)" }}
+          style={{ background: avatar ? "transparent" : "var(--primary)" }}
         >
           {avatar ? (
             <img src={avatar} alt="avatar" className="w-full h-full object-cover" />
           ) : (
-            <span style={{ fontSize: "2rem", fontWeight: 800, color: "white" }}>{initials}</span>
+            <span style={{ fontSize: "2rem", fontWeight: 800, color: "var(--primary-foreground)" }}>{initials}</span>
           )}
         </div>
         <Button
@@ -62,7 +62,7 @@ export function AvatarUpload({ currentAvatar, initials, onAvatarChange }: Avatar
           size="icon"
           className="absolute -bottom-2 -right-2 w-8 h-8 rounded-xl shadow-md"
         >
-          <Camera size={14} color="white" />
+          <Camera size={14} color="var(--primary-foreground)" />
         </Button>
       </div>
       <input
@@ -73,11 +73,11 @@ export function AvatarUpload({ currentAvatar, initials, onAvatarChange }: Avatar
         onChange={handleFileChange}
       />
       {error && (
-        <div className="mt-2 flex items-center gap-1.5 text-xs" style={{ color: "#DC2626" }}>
+        <div className="mt-2 flex items-center gap-1.5 text-xs" style={{ color: "var(--destructive)" }}>
           <AlertCircle size={12} /> {error}
         </div>
       )}
-      <p style={{ color: "#9ca3af", fontSize: "0.75rem", marginTop: "8px" }}>JPG, PNG, WEBP • Tối đa 2MB</p>
+      <p style={{ color: "var(--muted-foreground)", fontSize: "0.75rem", marginTop: "8px" }}>JPG, PNG, WEBP • Tối đa 2MB</p>
     </div>
   );
 }

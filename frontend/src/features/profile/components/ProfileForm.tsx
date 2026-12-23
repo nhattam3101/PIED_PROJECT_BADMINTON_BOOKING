@@ -46,8 +46,8 @@ export function ProfileForm({ initialData, onSave, isSaving }: ProfileFormProps)
   };
 
   return (
-    <div className="bg-white rounded-2xl p-5 mb-4" style={{ border: "1px solid rgba(0,0,0,0.07)" }}>
-      <h3 style={{ fontWeight: 700, fontSize: "0.95rem", color: "#1a1a2e", marginBottom: "14px" }}>
+    <div className="bg-card rounded-2xl p-5 mb-4" style={{ border: "1px solid color-mix(in srgb, var(--ink) 7%, transparent)" }}>
+      <h3 style={{ fontWeight: 700, fontSize: "0.95rem", color: "var(--foreground)", marginBottom: "14px" }}>
         Thông tin cơ bản
       </h3>
       <div className="flex flex-col gap-4">
@@ -61,7 +61,7 @@ export function ProfileForm({ initialData, onSave, isSaving }: ProfileFormProps)
               style={{
                 fontSize: "0.75rem",
                 fontWeight: 600,
-                color: "#6b7280",
+                color: "var(--muted-foreground)",
                 display: "block",
                 marginBottom: "6px",
               }}
@@ -73,7 +73,7 @@ export function ProfileForm({ initialData, onSave, isSaving }: ProfileFormProps)
               value={value}
               onChange={(e) => onChange(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl outline-none text-sm"
-              style={{ border: "1.5px solid #e5e7eb", background: "#f9fafb" }}
+              style={{ border: "1.5px solid var(--border)", background: "var(--muted)" }}
             />
           </div>
         ))}
@@ -82,7 +82,7 @@ export function ProfileForm({ initialData, onSave, isSaving }: ProfileFormProps)
             style={{
               fontSize: "0.75rem",
               fontWeight: 600,
-              color: "#6b7280",
+              color: "var(--muted-foreground)",
               display: "block",
               marginBottom: "6px",
             }}
@@ -93,7 +93,7 @@ export function ProfileForm({ initialData, onSave, isSaving }: ProfileFormProps)
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             className="w-full px-4 py-2.5 rounded-xl outline-none text-sm appearance-none"
-            style={{ border: "1.5px solid #e5e7eb", background: "#f9fafb" }}
+            style={{ border: "1.5px solid var(--border)", background: "var(--muted)" }}
           >
             {DISTRICTS.filter((d) => d !== "Tất cả").map((d) => (
               <option key={d}>{d}</option>
@@ -105,7 +105,7 @@ export function ProfileForm({ initialData, onSave, isSaving }: ProfileFormProps)
             style={{
               fontSize: "0.75rem",
               fontWeight: 600,
-              color: "#6b7280",
+              color: "var(--muted-foreground)",
               display: "block",
               marginBottom: "6px",
             }}
@@ -116,7 +116,7 @@ export function ProfileForm({ initialData, onSave, isSaving }: ProfileFormProps)
             value={level}
             onChange={(e) => setLevel(e.target.value)}
             className="w-full px-4 py-2.5 rounded-xl outline-none text-sm appearance-none"
-            style={{ border: "1.5px solid #e5e7eb", background: "#f9fafb" }}
+            style={{ border: "1.5px solid var(--border)", background: "var(--muted)" }}
           >
             {LEVELS.map((l) => (
               <option key={l.value} value={l.value}>
@@ -127,9 +127,9 @@ export function ProfileForm({ initialData, onSave, isSaving }: ProfileFormProps)
         </div>
       </div>
       {saved && (
-        <div className="mt-3 flex items-center gap-2 px-3 py-2 rounded-xl" style={{ background: "#ECFDF5" }}>
-          <Check size={14} style={{ color: "#10B981" }} />
-          <span style={{ fontSize: "0.82rem", color: "#10B981", fontWeight: 600 }}>
+        <div className="mt-3 flex items-center gap-2 px-3 py-2 rounded-xl" style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)" }}>
+          <Check size={14} style={{ color: "var(--success)" }} />
+          <span style={{ fontSize: "0.82rem", color: "var(--success)", fontWeight: 600 }}>
             Đã lưu thay đổi!
           </span>
         </div>
@@ -138,7 +138,7 @@ export function ProfileForm({ initialData, onSave, isSaving }: ProfileFormProps)
         onClick={handleSubmit}
         disabled={isSaving}
         variant="gradient"
-        className="mt-4 w-full py-3 rounded-xl text-white font-bold text-sm"
+        className="mt-4 w-full py-3 rounded-xl text-primary-foreground font-bold text-sm"
       >
         {isSaving ? "Đang lưu..." : "Lưu thay đổi"}
       </Button>

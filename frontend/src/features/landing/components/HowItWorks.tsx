@@ -31,16 +31,16 @@ export function HowItWorks() {
   return (
     <section
       className="relative py-24 overflow-hidden"
-      style={{ background: "linear-gradient(135deg, #f0fdf9, #e6f7f2)" }}
+      style={{ background: "var(--secondary)" }}
     >
       {/* Decorative blobs */}
       <div
         className="absolute top-0 right-0 w-80 h-80 rounded-full opacity-20 blur-3xl"
-        style={{ background: "radial-gradient(circle, #00C896, transparent)" }}
+        style={{ background: "radial-gradient(circle, var(--primary), transparent)" }}
       />
       <div
         className="absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-15 blur-3xl"
-        style={{ background: "radial-gradient(circle, #26D0CE, transparent)" }}
+        style={{ background: "radial-gradient(circle, var(--shuttle), transparent)" }}
       />
 
       <div className="relative container-landing">
@@ -61,7 +61,7 @@ export function HowItWorks() {
             className="hidden lg:block absolute top-10 left-1/4 right-1/4"
             style={{
               height: "2px",
-              background: "linear-gradient(90deg, #00C896, #26D0CE)",
+              background: "var(--primary)",
               top: "40px",
               left: "calc(12.5% + 24px)",
               right: "calc(12.5% + 24px)",
@@ -84,9 +84,9 @@ export function HowItWorks() {
 
               {/* Step number */}
               <div
-                className="absolute -top-2 -right-2 lg:static lg:hidden w-7 h-7 rounded-full flex items-center justify-center text-white"
+                className="absolute -top-2 -right-2 lg:static lg:hidden w-7 h-7 rounded-full flex items-center justify-center text-primary-foreground"
                 style={{
-                  background: "#00897B",
+                  background: "var(--primary)",
                   fontSize: "0.75rem",
                   fontWeight: 700,
                 }}
@@ -96,7 +96,7 @@ export function HowItWorks() {
 
               <span
                 className="text-xs font-bold mb-2 hidden lg:block"
-                style={{ color: "#00C896", letterSpacing: "2px" }}
+                style={{ color: "var(--primary)", letterSpacing: "2px" }}
               >
                 BƯỚC {s.step}
               </span>
@@ -104,7 +104,7 @@ export function HowItWorks() {
                 style={{
                   fontWeight: 700,
                   fontSize: "1.1rem",
-                  color: "#1a1a2e",
+                  color: "var(--foreground)",
                   marginBottom: "10px",
                 }}
               >
@@ -112,7 +112,7 @@ export function HowItWorks() {
               </h3>
               <p
                 style={{
-                  color: "#6b7280",
+                  color: "var(--muted-foreground)",
                   lineHeight: 1.7,
                   fontSize: "0.9rem",
                 }}

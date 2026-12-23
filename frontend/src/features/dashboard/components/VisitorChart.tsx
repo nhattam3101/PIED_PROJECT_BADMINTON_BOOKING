@@ -19,14 +19,14 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
     <div
-      className="bg-white rounded-xl px-3 py-2 shadow-lg"
-      style={{ border: "1px solid #e5e7eb" }}
+      className="bg-card rounded-xl px-3 py-2 shadow-lg"
+      style={{ border: "1px solid var(--border)" }}
     >
       <p
         style={{
           fontSize: "0.72rem",
           fontWeight: 700,
-          color: "#1a1a2e",
+          color: "var(--foreground)",
           marginBottom: "4px",
         }}
       >
@@ -53,29 +53,29 @@ export function VisitorChart({
 }: VisitorChartProps) {
   return (
     <div
-      className="lg:col-span-2 bg-white rounded-2xl p-5"
-      style={{ border: "1px solid rgba(0,0,0,0.06)" }}
+      className="lg:col-span-2 bg-card rounded-2xl p-5"
+      style={{ border: "1px solid color-mix(in srgb, var(--ink) 6%, transparent)" }}
     >
       <div className="mb-4">
-        <h3 style={{ fontWeight: 700, color: "#1a1a2e", fontSize: "0.95rem" }}>
+        <h3 style={{ fontWeight: 700, color: "var(--foreground)", fontSize: "0.95rem" }}>
           Lượt truy cập hệ thống
         </h3>
         <div className="flex gap-4 mt-2">
           <div>
             <p
-              style={{ fontWeight: 800, fontSize: "1.3rem", color: "#6366F1" }}
+              style={{ fontWeight: 800, fontSize: "1.3rem", color: "var(--primary)" }}
             >
               {visitorsToday.toLocaleString()}
             </p>
-            <p style={{ fontSize: "0.7rem", color: "#9ca3af" }}>Hôm nay</p>
+            <p style={{ fontSize: "0.7rem", color: "var(--muted-foreground)" }}>Hôm nay</p>
           </div>
           <div>
             <p
-              style={{ fontWeight: 800, fontSize: "1.3rem", color: "#00897B" }}
+              style={{ fontWeight: 800, fontSize: "1.3rem", color: "var(--foreground)" }}
             >
               {visitorsThisWeek.toLocaleString()}
             </p>
-            <p style={{ fontSize: "0.7rem", color: "#9ca3af" }}>Tuần này</p>
+            <p style={{ fontSize: "0.7rem", color: "var(--muted-foreground)" }}>Tuần này</p>
           </div>
         </div>
       </div>
@@ -83,19 +83,19 @@ export function VisitorChart({
         <AreaChart data={data}>
           <defs>
             <linearGradient id="visitGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#6366F1" stopOpacity={0.2} />
-              <stop offset="95%" stopColor="#6366F1" stopOpacity={0} />
+              <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.2} />
+              <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--muted)" />
           <XAxis
             dataKey="day"
-            tick={{ fontSize: 10, fill: "#9ca3af" }}
+            tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
-            tick={{ fontSize: 10, fill: "#9ca3af" }}
+            tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
             axisLine={false}
             tickLine={false}
             tickFormatter={(v: number) => `${(v / 1000).toFixed(1)}K`}
@@ -105,7 +105,7 @@ export function VisitorChart({
             type="monotone"
             dataKey="visitors"
             name="Lượt truy cập"
-            stroke="#6366F1"
+            stroke="var(--primary)"
             strokeWidth={2.5}
             fill="url(#visitGrad)"
           />

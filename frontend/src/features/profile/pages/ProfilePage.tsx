@@ -23,7 +23,7 @@ export function ProfilePage() {
   if (!user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
-        <p className="text-gray-500 mb-4">Vui lòng đăng nhập để xem hồ sơ.</p>
+        <p className="text-muted-foreground mb-4">Vui lòng đăng nhập để xem hồ sơ.</p>
         <Button
           onClick={() => navigate("/")}
           variant="default"
@@ -56,7 +56,7 @@ export function ProfilePage() {
         >
           <ArrowLeft size={16} />
         </Button>
-        <h1 style={{ fontWeight: 800, fontSize: "1.2rem", color: "#1a1a2e" }}>
+        <h1 style={{ fontWeight: 800, fontSize: "1.2rem", color: "var(--foreground)" }}>
           Hồ sơ cá nhân
         </h1>
       </div>
