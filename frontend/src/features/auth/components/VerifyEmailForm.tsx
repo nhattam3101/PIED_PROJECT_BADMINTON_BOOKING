@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
+import { SubmitLabel } from "@/shared/components/motion/SubmitLabel";
 import { Button } from "@/shared/components/ui/button";
 import { showFormError } from "../errors";
 import { useResendCode, useVerifyEmail } from "../hooks/useAuthMutations";
@@ -115,12 +116,13 @@ export function VerifyEmailForm() {
         className="text-center text-2xl font-bold tracking-[0.4em] md:text-2xl"
       />
       <Button type="submit" size="pill" disabled={verify.isPending} className="w-full">
-        {verify.isPending ? "Đang xác thực..." : "Xác nhận"}
+        <SubmitLabel busy={verify.isPending} idle="Xác nhận" pending="Đang xác thực..." />
       </Button>
       <Button
         type="button"
         variant="ghost_primary"
         size="lg"
+        press
         onClick={onResend}
         disabled={left > 0 || resend.isPending}
         className="w-full text-[17px]"

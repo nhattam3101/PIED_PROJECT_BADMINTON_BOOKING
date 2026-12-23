@@ -9,7 +9,12 @@ Mở `index.html`, `courts.html`, `login.html` trong thư mục này để xem m
 - Trên nền cam chỉ dùng chữ `ink`. Mỗi màn một nút cam.
 - Danh sách dùng hàng ngang và đường kẻ, không bọc mỗi mục trong một card.
 - Nhân vật `mascot.svg` là hình vẽ riêng của RallyHub: chỉ dùng ở hero, auth, trang trống và 404. Không dùng hình của Late Rally.
-- Chuyển động: chỉ nhân vật nhấp nhô nhẹ ở hero, tắt khi `prefers-reduced-motion`.
+
+Chuyển động (Animate UI + `motion`, chạy một lần, chỉ `transform` và `opacity`, trừ đường cầu SVG):
+- Hero (expressive, dưới 1,2 giây): tiêu đề bật lên theo dòng, nhân vật nảy lên từ sau lưới, quả cầu bay tới. Tiêu đề không bắt đầu từ opacity 0; nút "Tìm sân trống" bấm được ngay.
+- Chỗ khác (subtle): đường cầu "Ba nhịp" vẽ dần khi cuộn tới, hàng sân vào/ra khi lọc, menu mobile nổi đè lên trang, nút `pill` co khi nhấn, lỗi form hiện êm, nút submit báo đang xử lý.
+- `prefers-reduced-motion`: hiện ngay trạng thái cuối.
+- Không thêm hiệu ứng nền, con trỏ, chữ gõ, lấp lánh, hay animation cho mọi section.
 
 ## Trang
 | Trang | Bố cục |

@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { SubmitLabel } from "@/shared/components/motion/SubmitLabel";
 import { Button } from "@/shared/components/ui/button";
 import { showFormError } from "../errors";
 import { useRegister } from "../hooks/useAuthMutations";
@@ -64,7 +65,7 @@ export function RegisterForm() {
         error={errors.password?.message}
       />
       <Button type="submit" size="pill" disabled={registerUser.isPending} className="w-full">
-        {registerUser.isPending ? "Đang xử lý..." : "Đăng ký tài khoản"}
+        <SubmitLabel busy={registerUser.isPending} idle="Đăng ký tài khoản" pending="Đang xử lý..." />
       </Button>
       <p className="">
         Đã có tài khoản?{" "}

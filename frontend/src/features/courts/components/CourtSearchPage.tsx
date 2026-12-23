@@ -1,6 +1,8 @@
 import type { FormEvent } from "react";
+import { AnimatePresence } from "motion/react";
 import { Search } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
+import { ReducedMotionConfig } from "@animate-ui/react/utils/motion";
 
 import mascot from "@/assets/mascot-light.svg";
 import { Button } from "@/shared/components/ui/button";
@@ -50,13 +52,17 @@ export function CourtSearchPage() {
           </p>
           <p className="text-muted-foreground">Dữ liệu mẫu để xem bố cục</p>
         </div>
-        {courts.length > 0 ? (
-          <ul>
-            {courts.map((court) => (
-              <CourtRow key={court.id} court={court} />
-            ))}
+        <ReducedMotionConfig>
+          {/* popLayout đưa hàng đang rời ra khỏi dòng chảy, cần `relative`. */}
+          <ul className="relative">
+            <AnimatePresence initial={false} mode="popLayout">
+              {courts.map((court) => (
+                <CourtRow key={court.id} court={court} />
+              ))}
+            </AnimatePresence>
           </ul>
-        ) : (
+        </ReducedMotionConfig>
+        {courts.length === 0 && (
           <div className="flex flex-col items-center gap-4 border-t-2 border-ink py-12 text-center">
             <img src={mascot} alt="" className="w-56" />
             <p className="text-xl font-bold">Không tìm thấy sân nào</p>

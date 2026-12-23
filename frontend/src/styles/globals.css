@@ -6,7 +6,6 @@
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
   --font-poster: "Archivo Variable", system-ui, sans-serif;
   --breakpoint-wide: 801px;
-  --animate-bob: bob 5s ease-in-out infinite alternate;
   --color-court: var(--court);
   --color-court-deep: var(--court-deep);
   --color-shuttle: var(--shuttle);
@@ -171,12 +170,6 @@
 @utility tilt {
   transform: rotate(-5deg) skewX(-7deg);
   transform-origin: 0 100%;
-}
-
-@keyframes bob {
-  to {
-    translate: 0 -10px;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

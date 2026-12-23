@@ -1,4 +1,7 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
+import { Button as PressButton } from "@animate-ui/react/primitives/buttons/button";
+import { ReducedMotionConfig, transition, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
@@ -62,6 +65,29 @@ function NavLinks() {
   );
 }
 
+/** Menu nổi đè lên trang, nội dung bên dưới không dịch chuyển. */
+function MobileMenu({ children }: { children: ReactNode }) {
+  const present = useIsPresent();
+  const reduce = useShouldReduceMotion();
+  const hidden = { opacity: 0, y: reduce ? 0 : -8 };
+
+  return (
+    <motion.nav
+      id="site-menu"
+      aria-label="Menu di động"
+      aria-hidden={!present || undefined}
+      inert={!present}
+      initial={hidden}
+      animate={{ opacity: 1, y: 0 }}
+      exit={hidden}
+      transition={reduce ? transition.instant : transition.menu}
+      className="absolute inset-x-0 top-full flex flex-col border-t-2 border-b-2 border-cream/30 bg-court px-5 py-2 text-lg wide:hidden"
+    >
+      {children}
+    </motion.nav>
+  );
+}
+
 export function SiteNav() {
   // Lưu trang đang mở menu: chuyển trang (kể cả đổi #mục) thì menu tự đóng.
   const [openAt, setOpenAt] = useState<string | null>(null);
@@ -85,7 +111,7 @@ export function SiteNav() {
         <div className="hidden items-center gap-5 wide:flex xl:gap-9">
           <NavLinks />
         </div>
-        <button
+        <PressButton
           ref={toggle}
           type="button"
           className="grid size-11 place-items-center wide:hidden"
@@ -101,13 +127,17 @@ export function SiteNav() {
               <path d="M3 7h18M3 13h18M3 19h12" />
             </svg>
           )}
-        </button>
+        </PressButton>
       </nav>
-      {open && (
-        <nav id="site-menu" aria-label="Menu di động" className="flex flex-col border-t-2 border-cream/30 px-5 py-2 text-lg wide:hidden">
-          <NavLinks />
-        </nav>
-      )}
+      <ReducedMotionConfig>
+        <AnimatePresence>
+          {open && (
+            <MobileMenu key="menu">
+              <NavLinks />
+            </MobileMenu>
+          )}
+        </AnimatePresence>
+      </ReducedMotionConfig>
     </header>
   );
 }

@@ -2,6 +2,7 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Button as PressButton } from "@animate-ui/react/primitives/buttons/button";
 
 import { cn } from "@/lib/utils";
 
@@ -48,10 +49,22 @@ interface ButtonProps
     React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
+  /** Co lại khi nhấn. Mặc định chỉ nút `pill` (trang người chơi), dashboard không đổi. */
+  press?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, press = size === "pill", ...props }, ref) => {
+    if (press) {
+      return (
+        <PressButton
+          className={cn(buttonVariants({ variant, size, className }))}
+          ref={ref}
+          // Cast: Motion khai báo lại onDrag, onAnimationStart... và `asChild` là union.
+          {...({ ...props, asChild } as React.ComponentProps<typeof PressButton>)}
+        />
+      );
+    }
     const Comp = asChild ? Slot : "button";
     return (
       <Comp

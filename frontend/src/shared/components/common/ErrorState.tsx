@@ -9,7 +9,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry: () 
         title="Có lỗi xảy ra"
         text={message}
         action={
-          <Button size="pill" onClick={onRetry}>
+          <Button size="pill" className="text-[17px]" onClick={onRetry}>
             Thử lại
           </Button>
         }

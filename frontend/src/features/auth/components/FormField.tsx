@@ -3,6 +3,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { Input } from "@/shared/components/ui/input";
 import { Label } from "@/shared/components/ui/label";
 import { cn } from "@/lib/utils";
+import { FadeIn } from "@/shared/components/motion/FadeIn";
 
 interface FormFieldProps extends ComponentProps<"input"> {
   id: string;
@@ -40,9 +41,11 @@ export function FormField({ id, label, error, type, className, ...props }: FormF
         )}
       </div>
       {error && (
-        <p id={`${id}-error`} className="text-sm font-medium text-destructive">
-          {error}
-        </p>
+        <FadeIn>
+          <p id={`${id}-error`} className="text-sm font-medium text-destructive">
+            {error}
+          </p>
+        </FadeIn>
       )}
     </div>
   );
