@@ -2,7 +2,7 @@ import type { FormEvent } from "react";
 import { Search } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 
-import mascot from "@/assets/mascot.svg";
+import mascot from "@/assets/mascot-light.svg";
 import { Button } from "@/shared/components/ui/button";
 import { MOCK_COURTS } from "../mock";
 import { searchCourts } from "../search";

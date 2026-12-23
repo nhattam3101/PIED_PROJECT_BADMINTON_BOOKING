@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import mascot from "@/assets/mascot.svg";
+import mascot from "@/assets/mascot-light.svg";
 
 /** 404, không đủ quyền, lỗi: nhân vật, một câu, một đường quay về. */
 export function MessagePage({ title, text, action }: { title: string; text: string; action: ReactNode }) {

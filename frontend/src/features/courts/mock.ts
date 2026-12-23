@@ -62,7 +62,7 @@ export const MOCK_COURTS: Court[] = [
     address: "321 Quang Trung, Phường 10, Gò Vấp",
         price: 85000,
     availableSlots: 5,
-    imageUrl: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800&auto=format&fit=crop",
+    imageUrl: courtDefault,
     district: "Gò Vấp",
   },
 ];

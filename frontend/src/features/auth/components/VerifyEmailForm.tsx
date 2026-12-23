@@ -123,7 +123,7 @@ export function VerifyEmailForm() {
         size="lg"
         onClick={onResend}
         disabled={left > 0 || resend.isPending}
-        className="w-full"
+        className="w-full text-[17px]"
       >
         {left > 0 ? `Gửi lại mã sau ${left}s` : "Gửi lại mã"}
       </Button>
