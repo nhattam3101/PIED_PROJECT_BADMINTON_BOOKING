@@ -45,6 +45,9 @@ Query `?page=&pageSize=` (`pageSize` mặc định 10, tối đa 100). Trả `{ 
 
 Validate: email tối đa 320; password đăng ký 8-128 ký tự, có chữ cái không dấu và chữ số; fullName tối đa 150; code đúng 6 chữ số.
 - Refresh thất bại vì bất kỳ lý do gì đều trả 401 và **xóa cả hai cookie**. Refresh token dùng lại sẽ thu hồi cả chuỗi phiên. FE chỉ được có một request refresh tại một thời điểm, kể cả nhiều tab.
+- Lỗi nghiệp vụ: `Identity.EmailTaken` và `Identity.EmailAlreadyVerified` 409; `Identity.CodeRequestTooMany` 400 (chưa đủ 60 giây, hoặc quá 10 lần trong 24 giờ); `Identity.VerificationCodeExpired` 400 (từ `verify-email`); `Identity.EmailNotRegistered` 404.
+- Login không gửi mã. Người dùng phải bấm gửi lại.
+- FE chạy login, verify-email, logout, refresh trong cùng một lock.
 - Đề xuất cho team BE: `resend-verification` đang bind `VerifyEmailRequest` thay vì `ResendVerificationRequest`. FE chỉ gửi `email` (suy ra từ code là chạy được, chưa thử).
 
 Login chưa xác thực email trả 403 `Identity.EmailNotVerified`: chuyển sang màn nhập mã.

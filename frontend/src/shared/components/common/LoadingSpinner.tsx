@@ -16,7 +16,7 @@ export function LoadingSpinner({
   size = "md",
 }: LoadingSpinnerProps) {
   return (
-    <div className={cn("flex items-center justify-center", className)}>
+    <div role="status" aria-label="Đang tải" className={cn("flex items-center justify-center", className)}>
       <div
         className={cn(
           "animate-spin rounded-full border-2 border-muted border-t-primary",

@@ -1,34 +1,15 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 
-import { useAuthStore } from "@/features/auth/store";
+import { destinationFor } from "@/features/auth/redirect";
+import { SessionGate } from "./SessionGate";
 
-interface GuestRouteProps {
-  children: React.ReactNode;
-}
+/** Trang chỉ cho khách. Đây cũng là nơi duy nhất điều hướng sau khi đăng nhập. */
+export function GuestRoute({ children }: { children: React.ReactNode }) {
+  const [params] = useSearchParams();
 
-/**
- * Guard component cho trang chỉ dành cho guest (chưa đăng nhập).
- * VD: Login, Register.
- *
- * Nếu đã login → redirect về trang chính dựa theo role:
- * - Admin → /admin
- * - User → /
- */
-export function GuestRoute({ children }: GuestRouteProps) {
-  const { accessToken, role } = useAuthStore();
-
-  // Nếu đã đăng nhập → redirect về trang chính dựa theo Role
-  if (accessToken && role) {
-    const roleRedirects: Record<string, string> = {
-      Admin: "/admin",
-      Owner: "/owner",
-      Customer: "/",
-    };
-
-    const redirectTo = roleRedirects[role] || "/";
-    return <Navigate to={redirectTo} replace />;
-  }
-
-  // Chưa đăng nhập → cho phép truy cập
-  return <>{children}</>;
+  return (
+    <SessionGate>
+      {(user) => (user ? <Navigate to={destinationFor(params.get("next"), user.roles)} replace /> : children)}
+    </SessionGate>
+  );
 }

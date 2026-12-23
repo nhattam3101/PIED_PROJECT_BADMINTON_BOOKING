@@ -1,32 +1,27 @@
 import { Navigate, useLocation } from "react-router-dom";
 
-import { useAuthStore } from "@/features/auth/store";
+import { loginPath } from "@/features/auth/redirect";
 import type { UserRole } from "@/shared/types";
+import { SessionGate } from "./SessionGate";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
   allowedRoles?: UserRole[];
 }
 
-/**
- * Guard component – kiểm tra đăng nhập & role trước khi render.
- * Nếu chưa login → redirect /login (lưu lại vị trí hiện tại).
- * Nếu không đủ role → redirect /unauthorized.
- */
-export function ProtectedRoute({
-  children,
-  allowedRoles,
-}: ProtectedRouteProps) {
-  const location = useLocation();
-  const { accessToken, role } = useAuthStore();
+/** Chỉ để điều hướng; quyền thật do BE kiểm tra. */
+export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) {
+  const { pathname, search, hash } = useLocation();
 
-  if (!accessToken) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
-  if (allowedRoles && role && !allowedRoles.includes(role)) {
-    return <Navigate to="/unauthorized" replace />;
-  }
-
-  return <>{children}</>;
+  return (
+    <SessionGate>
+      {(user) => {
+        if (!user) return <Navigate to={loginPath(pathname + search + hash)} replace />;
+        if (allowedRoles && !allowedRoles.some((role) => user.roles.includes(role))) {
+          return <Navigate to="/unauthorized" replace />;
+        }
+        return children;
+      }}
+    </SessionGate>
+  );
 }

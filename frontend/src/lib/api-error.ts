@@ -38,6 +38,9 @@ export function toApiError(error: unknown): ApiError {
   const status = axiosError?.response?.status;
   const body = axiosError?.response?.data;
 
+  if (status === 429) {
+    return new ApiError("Common.RateLimited", "Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.", status);
+  }
   if (typeof body?.code === "string") {
     return new ApiError(body.code, body.detail ?? "Đã có lỗi xảy ra.", status, body.errors, body.traceId);
   }

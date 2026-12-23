@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, type RouteObject } from "react-router-dom";
 
 import { UserLayout } from "@/shared/layouts/UserLayout";
 import { GuestRoute } from "@/shared/components/common/GuestRoute";
@@ -8,20 +8,14 @@ import { UnauthorizedPage, NotFoundPage } from "@/shared/pages";
 import { HomePage } from "@/features/landing/pages/HomePage";
 import { LoginPage } from "@/features/auth/pages/LoginPage";
 import { RegisterPage } from "@/features/auth/pages/RegisterPage";
-import { VerifyOtpPage } from "@/features/auth/pages/VerifyOtpPage";
+import { VerifyEmailPage } from "@/features/auth/pages/VerifyEmailPage";
 import { ProtectedRoute } from "@/shared/components/common";
 import { ProfilePage } from "@/features/profile";
 import { AdminLayout } from "@/shared/layouts/AdminLayout";
 import { AdminDashboard, OwnerDashboard } from "@/features/dashboard";
 import { CourtSearchPage } from "@/features/courts";
 
-/**
- * React Router v6 config – createBrowserRouter (Data API).
- *
- * Active routes: /, /login, /register, /unauthorized, /* (404)
- * Commented routes: /profile, /admin/*
- */
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   // ─── Public layout (User) ───────────────────────────
   {
     element: <UserLayout />,
@@ -45,10 +39,10 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: "verify-otp",
+        path: "verify-email",
         element: (
           <GuestRoute>
-            <VerifyOtpPage />
+            <VerifyEmailPage />
           </GuestRoute>
         ),
       },
@@ -73,7 +67,7 @@ export const router = createBrowserRouter([
   {
     path: "admin",
     element: (
-      <ProtectedRoute allowedRoles={["Admin"]}>
+      <ProtectedRoute allowedRoles={["ADMIN"]}>
         <AdminLayout/>
       </ProtectedRoute>
     ),
@@ -82,11 +76,11 @@ export const router = createBrowserRouter([
     ],
   },
 
-  // ─── Owner layout (Protected, admin only) ───────────
+  // ─── Owner layout (Protected, owner only) ───────────
   {
     path: "owner",
     element: (
-      <ProtectedRoute allowedRoles={["Owner"]}>
+      <ProtectedRoute allowedRoles={["OWNER"]}>
         <AdminLayout/>
       </ProtectedRoute>
     ),
@@ -94,4 +88,6 @@ export const router = createBrowserRouter([
       { index: true, element: <OwnerDashboard /> },
     ],
   },
-]);
+];
+
+export const router = createBrowserRouter(routes);

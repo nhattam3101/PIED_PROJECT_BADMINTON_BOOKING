@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Outlet, useNavigate, useLocation, Navigate } from "react-router-dom";
+import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   Users,
@@ -10,11 +10,10 @@ import {
   ShieldCheck,
   Search,
 } from "lucide-react";
-import { useAuthStore } from "@/features/auth/store";
+import { useMe } from "@/features/auth/hooks/useMe";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/lib/utils";
 import { UserProfileCard } from "@/features/auth/components/UserProfileCard";
-import { useMe } from "@/features/profile/hooks/useMe";
 
 const ADMIN_NAV_ITEMS = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/admin" },
@@ -30,32 +29,14 @@ const OWNER_NAV_ITEMS = [
 ];
 
 export function AdminLayout() {
-  const { user, role, accessToken } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { data: user } = useMe();
 
-  // Sử dụng React Query tối ưu thay cho useEffect
-  const { isLoading: isProfileLoading } = useMe();
-
-  const normalizedRole = role ? (role.charAt(0).toUpperCase() + role.slice(1).toLowerCase()) : "";
-
-  // Kiểm tra quyền truy cập (Admin hoặc Owner)
-  if (!accessToken || !user || (normalizedRole !== "Admin" && normalizedRole !== "Owner")) {
-    return <Navigate to="/login" replace />;
-  }
-
-  // Hiển thị loading nếu đang lấy thông tin lần đầu (tránh flash dữ liệu trống)
-  if (isProfileLoading && !user) {
-    return (
-      <div className="h-screen w-screen flex items-center justify-center bg-muted">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-          <p className="text-primary/40 font-bold text-xs uppercase tracking-[0.2em]">Đang đồng bộ dữ liệu...</p>
-        </div>
-      </div>
-    );
-  }
+  // ProtectedRoute đã chặn khách và sai role; khu vực đang đứng quyết định menu.
+  if (!user) return null;
+  const isAdminArea = location.pathname.startsWith("/admin");
 
   const isActive = (path: string) => {
     if (path === "/admin" || path === "/owner") {
@@ -100,7 +81,7 @@ export function AdminLayout() {
         {/* 2. MIDDLE: Navigation */}
         <nav className="flex-1 px-4 space-y-1.5 overflow-y-auto custom-scrollbar">
           <p className="px-4 text-[10px] font-black text-sidebar-foreground uppercase tracking-[0.2em] mb-4 opacity-70">Main Content</p>
-          {(normalizedRole === "Admin" ? ADMIN_NAV_ITEMS : OWNER_NAV_ITEMS).map(({ icon: Icon, label, path }) => (
+          {(isAdminArea ? ADMIN_NAV_ITEMS : OWNER_NAV_ITEMS).map(({ icon: Icon, label, path }) => (
             <button
               key={path}
               onClick={() => { navigate(path); setSidebarOpen(false); }}
@@ -125,7 +106,7 @@ export function AdminLayout() {
           <div className="flex justify-center">
             <div className="inline-flex items-center justify-center px-4 py-2 bg-sidebar-accent/40 rounded-full border border-sidebar-border">
               <span className="text-[10px] font-black text-sidebar-foreground/80 uppercase tracking-[0.3em] leading-none">
-                {normalizedRole} Session
+                {isAdminArea ? "Admin" : "Owner"} Session
               </span>
             </div>
           </div>
@@ -145,7 +126,7 @@ export function AdminLayout() {
             >
               <Menu size={20} />
             </Button>
-            <h2 className="text-xl font-extrabold text-foreground tracking-tight">{normalizedRole} Portal</h2>
+            <h2 className="text-xl font-extrabold text-foreground tracking-tight">{isAdminArea ? "Admin" : "Owner"} Portal</h2>
           </div>
 
           <div className="hidden md:flex items-center gap-4 flex-1 max-w-md mx-8">

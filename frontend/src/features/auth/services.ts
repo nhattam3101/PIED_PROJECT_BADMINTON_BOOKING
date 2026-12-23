@@ -1,35 +1,13 @@
-import { apiClient } from "@/lib/axios";
-import { API_ENDPOINTS } from "@/shared/constants";
-import type { LoginInput, RegisterInput, AuthResponse } from "./types";
+import { apiClient, sessionClient, withSessionLock } from "@/lib/axios";
+import type { LoginInput, RegisterInput, User, VerifyInput } from "./types";
 
+// Request ghi cookie phiên chạy trong lock và dùng sessionClient (không refresh).
 export const authService = {
-  login: async (data: LoginInput): Promise<AuthResponse> => {
-    return apiClient.post(API_ENDPOINTS.AUTH.LOGIN, {
-      email: data.email,
-      rawPassword: data.password, // Backend expects RawPassword
-    });
-  },
-  
-  register: async (data: RegisterInput): Promise<string> => {
-    // Split fullName into FirstName and LastName for backend compatibility
-    const names = data.fullName.trim().split(" ");
-    const firstName = names.pop() || "";
-    const lastName = names.join(" ") || firstName;
-
-    return apiClient.post(API_ENDPOINTS.AUTH.REGISTER, {
-      email: data.email,
-      rawPassword: data.password, // Backend expects RawPassword
-      firstName: firstName,
-      lastName: lastName,
-      phoneNumber: data.phone,
-    });
-  },
-
-  verifyOtp: async (email: string, otpCode: string): Promise<string> => {
-    return apiClient.post(API_ENDPOINTS.AUTH.VERIFY_OTP, { email, otpCode });
-  },
-
-  logout: async (): Promise<void> => {
-    // Local logout only
-  },
+  me: () => apiClient.get<never, User>("/auth/me"),
+  register: (body: RegisterInput) => apiClient.post<never, void>("/auth/register", body),
+  resend: (email: string) => apiClient.post<never, void>("/auth/resend-verification", { email }),
+  login: (body: LoginInput) => withSessionLock(() => sessionClient.post<never, User>("/auth/login", body)),
+  verifyEmail: (body: VerifyInput) =>
+    withSessionLock(() => sessionClient.post<never, User>("/auth/verify-email", body)),
+  logout: () => withSessionLock(() => sessionClient.post<never, void>("/auth/logout")),
 };

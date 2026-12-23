@@ -1,111 +1,47 @@
-import { useNavigate } from "react-router";
-import { ArrowLeft, LogOut } from "lucide-react";
-import { useProfile } from "../hooks/useProfile";
-import { AvatarUpload } from "../components/AvatarUpload";
-import { ProfileForm } from "../components/ProfileForm";
-import { PasswordSection } from "../components/PasswordSection";
-import { OwnerRegistrationSection } from "../components/OwnerRegistrationSection";
+import { LogOut } from "lucide-react";
+import { useLogout, useMe } from "@/features/auth/hooks";
+import { roleLabel } from "@/features/auth/roles";
 import { Button } from "@/shared/components/ui/button";
 
+/** Chỉ hiện dữ liệu từ /auth/me. ProtectedRoute lo loading, lỗi và khách. */
 export function ProfilePage() {
-  const navigate = useNavigate();
-  const {
-    user,
-    logout,
-    isSaving,
-    isChangingPassword,
-    isRegisteringOwner,
-    updateProfile,
-    changePassword,
-    registerOwner,
-  } = useProfile();
-
-  if (!user) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
-        <p className="text-muted-foreground mb-4">Vui lòng đăng nhập để xem hồ sơ.</p>
-        <Button
-          onClick={() => navigate("/")}
-          variant="default"
-          className="rounded-xl font-bold px-6 py-2"
-        >
-          Về trang chủ
-        </Button>
-      </div>
-    );
-  }
-
-  const initials = user.fullName
-    ? user.fullName.split(" ").map((n) => n[0]).slice(-2).join("")
-    : "U";
-
-  const handleLogout = () => {
-    logout();
-    navigate("/");
-  };
+  const { data: user } = useMe();
+  const logout = useLogout();
+  if (!user) return null;
 
   return (
-    <div className="max-w-xl mx-auto px-4 sm:px-6 py-6 pb-24 md:pb-8">
-      {/* Header */}
-      <div className="flex items-center gap-3 mb-6">
-        <Button
-          onClick={() => navigate(-1)}
-          variant="secondary"
-          size="icon"
-          className="rounded-xl"
-        >
-          <ArrowLeft size={16} />
-        </Button>
-        <h1 style={{ fontWeight: 800, fontSize: "1.2rem", color: "var(--foreground)" }}>
-          Hồ sơ cá nhân
-        </h1>
+    <div className="mx-auto max-w-xl px-4 pb-24 pt-24 sm:px-6">
+      <h1 className="mb-6 text-2xl font-extrabold text-foreground">Hồ sơ cá nhân</h1>
+      <div className="mb-4 rounded-2xl border border-border bg-card p-5">
+        <div className="mb-4 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-primary text-2xl font-bold text-primary-foreground">
+          {user.avatarUrl ? (
+            <img src={user.avatarUrl} alt="" className="h-full w-full object-cover" />
+          ) : (
+            user.fullName.charAt(0).toUpperCase()
+          )}
+        </div>
+        <dl className="space-y-3">
+          {[
+            ["Họ và tên", user.fullName],
+            ["Email", user.email],
+            ["Vai trò", roleLabel(user.roles)],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-sm font-medium text-muted-foreground">{label}</dt>
+              <dd className="break-words font-bold text-foreground">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-
-      {/* Avatar */}
-      <AvatarUpload
-        currentAvatar={user.avatar}
-        initials={initials}
-        onAvatarChange={(base64) => updateProfile({ ...user, avatar: base64 } as any)}
-      />
-
-      {/* Basic info form */}
-      <ProfileForm
-        initialData={{
-          fullName: user.fullName || "",
-          email: user.email || "",
-          phone: user.phone || "",
-          location: (user as any).preferredLocation || "Tân Bình",
-          level: (user as any).level || "intermediate",
-        }}
-        onSave={updateProfile}
-        isSaving={isSaving}
-      />
-
-      {/* Password change */}
-      <PasswordSection
-        phone={user.phone || ""}
-        onUpdate={changePassword}
-        isLoading={isChangingPassword}
-      />
-
-      {/* Register as owner */}
-      {!user.isOwner && (
-        <OwnerRegistrationSection
-          onRegister={registerOwner}
-          isLoading={isRegisteringOwner}
-        />
-      )}
-
-      {/* Logout */}
       <Button
-        onClick={handleLogout}
+        onClick={() => logout.mutate()}
+        disabled={logout.isPending}
         variant="destructive_outline"
-        className="w-full rounded-xl py-3 h-auto"
+        size="xl"
+        className="w-full"
       >
-        <LogOut size={16} /> Đăng xuất
+        <LogOut aria-hidden /> Đăng xuất
       </Button>
     </div>
   );
 }
-
-export default ProfilePage;

@@ -9,4 +9,4 @@ export interface PaginationMeta {
 }
 
 // ─── User Roles ──────────────────────────────────────────
-export type UserRole = "Customer" | "Admin" | "Owner";
+export type UserRole = "CUSTOMER" | "OWNER" | "STAFF" | "ADMIN";

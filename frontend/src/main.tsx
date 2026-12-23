@@ -7,6 +7,12 @@ import "@fontsource/be-vietnam-pro/700.css";
 import "@fontsource/be-vietnam-pro/800.css";
 import "@/styles/globals.css";
 import App from "@/app/App";
+import { router } from "@/app/router";
+import { createSessionEndHandler } from "@/app/session";
+import { setOnSessionEnd } from "@/lib/axios";
+import { queryClient } from "@/lib/queryClient";
+
+setOnSessionEnd(createSessionEndHandler(queryClient, router));
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

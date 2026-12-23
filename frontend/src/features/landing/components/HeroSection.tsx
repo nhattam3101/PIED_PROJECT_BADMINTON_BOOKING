@@ -1,11 +1,13 @@
 import { ArrowRight, Play } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useMe } from "@/features/auth/hooks/useMe";
 import { useAuthStore } from "@/features/auth/store";
 import { ImageWithFallback } from "@/shared/components/common";
 
 export function HeroSection() {
   const navigate = useNavigate();
-  const { setLoginPromptOpen, accessToken } = useAuthStore();
+  const { setLoginPromptOpen } = useAuthStore();
+  const isGuest = useMe().data === null;
 
   return (
     <section
@@ -142,7 +144,7 @@ export function HeroSection() {
           <div className="flex flex-wrap gap-4">
             <button
               onClick={() => {
-                if (!accessToken) {
+                if (isGuest) {
                   setLoginPromptOpen(true);
                 } else {
                   navigate("/courts");

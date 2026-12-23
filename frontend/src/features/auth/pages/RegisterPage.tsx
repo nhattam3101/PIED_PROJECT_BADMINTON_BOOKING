@@ -32,7 +32,7 @@ export const RegisterPage = () => {
         <div className="flex-1 p-6 sm:p-10 md:p-12 lg:p-16 flex flex-col justify-center bg-card/50">
           <div className="mb-6 md:mb-8 text-center md:text-left">
             <h1 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
-              Đăng ký <span className="text-primary">🚀</span>
+              Đăng ký
             </h1>
             <p className="text-muted-foreground mt-2 text-sm md:text-base">
               Gia nhập cộng đồng <span className="font-bold text-primary">RallyHub</span> ngay.
@@ -41,7 +41,7 @@ export const RegisterPage = () => {
 
           <RegisterForm />
 
-          <p className="mt-8 text-center md:text-left text-muted-foreground text-[10px] md:text-xs font-medium">
+          <p className="mt-8 text-center md:text-left text-muted-foreground text-sm font-medium">
             © 2026 RallyHub Ecosystem. All Rights Reserved.
           </p>
         </div>

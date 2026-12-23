@@ -1,8 +1,6 @@
 export { LoginPage } from "./pages/LoginPage";
 export { RegisterPage } from "./pages/RegisterPage";
-export { LoginForm } from "./components/LoginForm";
-export { RegisterForm } from "./components/RegisterForm";
-export * from "./schema";
+export { VerifyEmailPage } from "./pages/VerifyEmailPage";
+export * from "./hooks";
 export * from "./types";
 export { useAuthStore } from "./store";
-export { useLogout } from "./hooks";

@@ -1,6 +1,7 @@
 import React from "react";
 import { MapPin, Star, Clock } from "lucide-react";
 import { ImageWithFallback } from "@/shared/components/common";
+import { useMe } from "@/features/auth/hooks/useMe";
 import { useAuthStore } from "@/features/auth/store";
 
 interface Court {
@@ -21,14 +22,12 @@ interface CourtCardProps {
 }
 
 export const CourtCard: React.FC<CourtCardProps> = ({ court }) => {
-  const { accessToken, setLoginPromptOpen } = useAuthStore();
+  const { setLoginPromptOpen } = useAuthStore();
+  const isGuest = useMe().data === null;
 
   const handleBooking = () => {
-    if (!accessToken) {
-      setLoginPromptOpen(true);
-    } else {
-      // Handle booking logic
-    }
+    // Chưa có API đặt sân: người đã đăng nhập chưa có hành động nào.
+    if (isGuest) setLoginPromptOpen(true);
   };
 
   return (

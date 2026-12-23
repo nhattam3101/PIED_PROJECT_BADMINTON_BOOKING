@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Search, Menu, X } from "lucide-react";
+import { useMe } from "@/features/auth/hooks/useMe";
 import { useAuthStore } from "@/features/auth/store";
 import { cn } from "@/lib/utils";
 
@@ -8,7 +9,10 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const { accessToken, setLoginPromptOpen } = useAuthStore();
+  const { setLoginPromptOpen } = useAuthStore();
+  const me = useMe();
+  const isGuest = me.data === null;
+  const sessionFailed = me.isError && me.data === undefined;
 
   const NAV_ITEMS = [
     { label: "Trang chủ", path: "/" },
@@ -19,7 +23,7 @@ export function Navbar() {
   ];
 
   const handleBookingClick = () => {
-    if (!accessToken) {
+    if (isGuest) {
       setLoginPromptOpen(true);
     } else {
       navigate("/courts");
@@ -117,7 +121,12 @@ export function Navbar() {
           >
             Đặt sân ngay
           </button>
-          {!accessToken && (
+          {sessionFailed && (
+            <button onClick={() => void me.refetch()} className="min-h-11 px-3 text-sm font-bold text-primary">
+              Thử lại
+            </button>
+          )}
+          {isGuest && (
             <button
               onClick={handleLoginClick}
               className="px-5 py-2 rounded-full text-foreground text-sm transition-all duration-200 hover:shadow-lg hover:scale-105"
@@ -133,7 +142,9 @@ export function Navbar() {
 
         {/* Mobile menu toggle */}
         <button
-          className="md:hidden text-muted-foreground"
+          className="md:hidden flex h-11 w-11 items-center justify-center text-muted-foreground"
+          aria-label="Menu"
+          aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -152,6 +163,16 @@ export function Navbar() {
               {item.label}
             </button>
           ))}
+          {isGuest && (
+            <button onClick={handleLoginClick} className="min-h-11 rounded-full bg-muted text-sm font-bold text-foreground">
+              Đăng nhập
+            </button>
+          )}
+          {sessionFailed && (
+            <button onClick={() => void me.refetch()} className="min-h-11 text-sm font-bold text-primary">
+              Không kiểm tra được đăng nhập. Thử lại
+            </button>
+          )}
           <button
             onClick={handleBookingClick}
             className="px-5 py-2 rounded-full text-primary-foreground text-sm w-full"

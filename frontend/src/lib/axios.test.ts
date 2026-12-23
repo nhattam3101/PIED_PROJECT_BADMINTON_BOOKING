@@ -3,9 +3,6 @@ import { delay, http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { server } from "@/test/setup";
 
-const toastError = vi.hoisted(() => vi.fn());
-vi.mock("sonner", () => ({ toast: { error: toastError } }));
-
 const api = (path: string) => `http://localhost:3000/api/v1${path}`;
 
 // Mã lỗi và status lấy từ BE @ a712869: CommonErrors (Result.cs), IdentityErrors.
@@ -36,15 +33,19 @@ function expiredSession() {
   return calls;
 }
 
+const onEnd = vi.fn();
+
 /** Mỗi lần gọi là một "tab": một instance module riêng. */
-async function openTab() {
+async function openModule() {
   vi.resetModules();
-  return (await import("./axios")).apiClient;
+  const module = await import("./axios");
+  module.setOnSessionEnd(onEnd);
+  return module;
 }
+const openTab = async () => (await openModule()).apiClient;
 
 beforeEach(() => {
-  toastError.mockClear();
-  vi.stubGlobal("location", { href: "http://localhost:3000/" });
+  onEnd.mockClear();
   let queue: Promise<unknown> = Promise.resolve();
   Object.defineProperty(navigator, "locks", {
     configurable: true,
@@ -129,30 +130,18 @@ describe("refresh", () => {
     );
     const client = await openTab();
     await expect(client.post("/auth/login", {})).rejects.toMatchObject({ code: "Identity.InvalidCredentials" });
-    expect(toastError).toHaveBeenCalledWith("Email hoặc mật khẩu không đúng.");
+    expect(onEnd).not.toHaveBeenCalled();
   });
 
-  it("khách: /auth/me và refresh đều 401 thì im lặng, không chuyển trang", async () => {
-    server.use(http.get(api("/auth/me"), unauthorized), http.post(api("/auth/refresh"), refreshRejected));
-    const client = await openTab();
-    await expect(client.get("/auth/me")).rejects.toMatchObject({ status: 401 });
-    expect(toastError).not.toHaveBeenCalled();
-    expect(location.href).toBe("http://localhost:3000/");
-  });
-
-  it("phiên hết hạn: toast rồi chuyển về /login", async () => {
+  it("refresh bị từ chối: báo onSessionEnd, lỗi trả về là 401", async () => {
     server.use(
       http.get(api("/things"), unauthorized),
       http.get(api("/auth/me"), unauthorized),
       http.post(api("/auth/refresh"), refreshRejected),
     );
     const client = await openTab();
-    await expect(client.get("/things")).rejects.toMatchObject({ code: "Identity.InvalidRefreshToken" });
-    expect(toastError).toHaveBeenCalledWith(
-      "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
-      { id: "session-expired" },
-    );
-    expect(location.href).toBe("/login");
+    await expect(client.get("/things")).rejects.toMatchObject({ status: 401, code: "Identity.InvalidRefreshToken" });
+    expect(onEnd).toHaveBeenCalledTimes(1);
   });
 
   it.each([
@@ -166,7 +155,45 @@ describe("refresh", () => {
     );
     const client = await openTab();
     await expect(client.get("/things")).rejects.not.toMatchObject({ status: 401 });
-    expect(location.href).toBe("http://localhost:3000/");
+    expect(onEnd).not.toHaveBeenCalled();
+  });
+});
+
+describe("lock phiên", () => {
+  const bounded = <T>(promise: Promise<T>) =>
+    Promise.race([promise, delay(1000).then(() => Promise.reject(new Error("treo")))]);
+
+  it.each(["có Web Locks", "không có Web Locks"])(
+    "đang giữ lock mà nhận 401 Auth.Unauthorized thì không treo, lỗi là ApiError (%s)",
+    async (mode) => {
+      if (mode === "không có Web Locks") Object.defineProperty(navigator, "locks", { value: undefined });
+      let refresh = 0;
+      server.use(
+        http.post(api("/auth/logout"), unauthorized),
+        http.post(api("/auth/refresh"), () => (refresh++, HttpResponse.json({}))),
+      );
+      const { sessionClient, withSessionLock } = await openModule();
+      await expect(bounded(withSessionLock(() => sessionClient.post("/auth/logout")))).rejects.toMatchObject({
+        name: "ApiError",
+        status: 401,
+      });
+      expect(refresh).toBe(0);
+      // lỗi không được giữ lock lại
+      await expect(bounded(withSessionLock(() => Promise.resolve("ok")))).resolves.toBe("ok");
+    },
+  );
+
+  it("request cần refresh chờ lock được thả rồi mới refresh", async () => {
+    const calls = expiredSession();
+    const { apiClient, withSessionLock } = await openModule();
+    let release!: () => void;
+    const held = withSessionLock(() => new Promise<void>((resolve) => (release = resolve)));
+    const request = apiClient.get("/things");
+    await delay(60);
+    expect(calls.refresh).toBe(0);
+    release();
+    await Promise.all([held, request]);
+    expect(calls.refresh).toBe(1);
   });
 });
 
@@ -202,6 +229,14 @@ describe("chuẩn hóa lỗi", () => {
       message: expect.stringMatching(message),
       errors: [],
     });
+  });
+
+  it("429 báo thử lại sau, không tự retry", async () => {
+    let count = 0;
+    server.use(http.get(api("/things"), () => (count++, problem(429, "Common.RateLimited", "x"))));
+    const client = await openTab();
+    await expect(client.get("/things")).rejects.toMatchObject({ status: 429, message: expect.stringMatching(/thử lại sau/) });
+    expect(count).toBe(1);
   });
 
   it("timeout thành ApiError tiếng Việt", async () => {
