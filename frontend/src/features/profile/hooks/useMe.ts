@@ -3,6 +3,7 @@ import { useAuthStore } from "@/features/auth/store";
 import { profileService } from "../services";
 import { QUERY_KEYS } from "@/shared/constants";
 import { useEffect } from "react";
+import type { ApiError } from "@/lib/api-error";
 
 export const useMe = () => {
   const { accessToken, role, setAuth, logout } = useAuthStore();
@@ -25,7 +26,7 @@ export const useMe = () => {
   // Xử lý khi Token hết hạn hoặc lỗi Auth
   useEffect(() => {
     if (query.isError) {
-      const status = (query.error as any)?.response?.status;
+      const status = (query.error as ApiError | null)?.status;
       if (status === 401) {
         logout();
       }

@@ -19,7 +19,7 @@ import { CourtSearchPage } from "@/features/courts";
  * React Router v6 config – createBrowserRouter (Data API).
  *
  * Active routes: /, /login, /register, /unauthorized, /* (404)
- * Commented routes: /rituals, /rituals/:id, /profile, /admin/*
+ * Commented routes: /profile, /admin/*
  */
 export const router = createBrowserRouter([
   // ─── Public layout (User) ───────────────────────────
@@ -28,8 +28,6 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: "courts", element: <CourtSearchPage /> },
-      // { path: "rituals", element: <RitualCatalog /> },
-      // { path: "rituals/:id", element: <RitualDetail /> },
       {
         path: "login",
         element: (

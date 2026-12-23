@@ -1,46 +1,24 @@
 export const API_ENDPOINTS = {
   /**
-   * Auth endpoints - Dùng trong auth/services.ts và axios.ts (interceptor).
+   * Auth endpoints - Dùng trong auth/services.ts.
    * - LOGIN: POST /auth/login (authService.login)
    * - REGISTER: POST /auth/register (authService.register)
    * - LOGOUT: POST /auth/logout (authService.logout)
-   * - REFRESH: POST /auth/refresh (axios interceptor - refresh token flow)
    */
   AUTH: {
     LOGIN: "/User/Login",
     REGISTER: "/User/Register",
     LOGOUT: "/User/Logout",
     VERIFY_OTP: "/User/Verify-otp",
-    REFRESH: "/User/Refresh", // Placeholder if backend adds it later
   },
   /**
-   * User endpoints - Không dùng BaseService (custom logic phức tạp).
+   * User endpoints.
    * - ME: Lấy thông tin user hiện tại (từ JWT)
    * - PROFILE: Update profile user hiện tại
    */
   USER: {
     ME: "/User/Me",
     PROFILE: "/User/Profile",
-  },
-  /**
-   * Ritual endpoints - Dùng với BaseService (rituals/services.ts).
-   * BaseService tự động xử lý tất cả CRUD operations:
-   * - getAll() → GET /ritual
-   * - getById(id) → GET /ritual/:id
-   * - create() → POST /ritual
-   * - update(id) → PUT /ritual/:id
-   * - remove(id) → PATCH /ritual/:id/soft-remove (custom override)
-   * - getSelectOptions() → GET /ritual/select
-   */
-  RITUAL: {
-    BASE: "/ritual",
-  },
-  /**
-   * Ritual Category endpoints - Dùng với BaseService (rituals/services.ts).
-   * BaseService tự động xử lý, giống như RITUAL.
-   */
-  RITUAL_CATEGORY: {
-    BASE: "/ritual-category",
   },
 } as const;
 
@@ -50,18 +28,4 @@ export const API_ENDPOINTS = {
  */
 export const QUERY_KEYS = {
   ME: ["me"] as const, // User profile hiện tại
-  RITUALS: ["rituals"] as const, // Danh sách rituals (với filters)
-  RITUAL_DETAIL: (id: string) => ["ritual", id] as const, // Chi tiết 1 ritual
-  RITUAL_CATEGORIES: ["ritual-categories"] as const, // Danh sách categories
 } as const;
-
-/**
- * Difficulty levels cho rituals - Dùng trong filters và forms.
- * RitualCatalog, ManageRitualList, RitualForm
- */
-export const DIFFICULTY_LEVELS = [
-  { value: "dễ", label: "Dễ" },
-  { value: "trung bình", label: "Trung bình" },
-  { value: "khó", label: "Khó" },
-  { value: "rất khó", label: "Rất khó" },
-] as const;

@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
 
 import type { UserRole } from '@/shared/types';
 import type { User } from './types';
@@ -14,29 +13,16 @@ interface AuthState {
   setLoginPromptOpen: (open: boolean) => void;
 }
 
-export const useAuthStore = create<AuthState>()(
-  persist(
-    (set) => ({
-      accessToken: null,
-      role: null,
-      user: null,
-      isLoginPromptOpen: false,
-      setAuth: (accessToken, role, user) => set({ accessToken, role, user }),
-      logout: () => {
-        set({ accessToken: null, role: null, user: null });
-        localStorage.removeItem('auth-storage'); // Xóa sạch key khỏi LS
-      },
-      setLoginPromptOpen: (open) => set({ isLoginPromptOpen: open }),
-    }),
-    {
-      name: 'auth-storage', // Key trong localStorage
-      storage: createJSONStorage(() => localStorage),
-      // Chỉ lưu các trường cần thiết, không lưu trạng thái UI như dialog
-      partialize: (state) => ({
-        accessToken: state.accessToken,
-        role: state.role,
-        user: state.user,
-      }),
-    }
-  )
-);
+// Bản cũ lưu token và user ở đây: xóa khỏi trình duyệt của người dùng.
+localStorage.removeItem('auth-storage');
+
+// Chỉ giữ trong bộ nhớ, không persist. Task 2 thay bằng GET /auth/me.
+export const useAuthStore = create<AuthState>()((set) => ({
+  accessToken: null,
+  role: null,
+  user: null,
+  isLoginPromptOpen: false,
+  setAuth: (accessToken, role, user) => set({ accessToken, role, user }),
+  logout: () => set({ accessToken: null, role: null, user: null }),
+  setLoginPromptOpen: (open) => set({ isLoginPromptOpen: open }),
+}));

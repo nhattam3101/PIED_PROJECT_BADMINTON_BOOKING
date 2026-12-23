@@ -1,24 +1,36 @@
-# API contract BE V2 (đọc từ `develop` @ a712869, 2026-12-23)
+# API contract BE V2 (đọc từ `develop` @ a712869, đối chiếu lại 2026-12-24)
 
 Code BE là chuẩn. Trước khi làm feature mới, kiểm tra lại và cập nhật file này.
 
 ## Chung
 - Prefix `/api/v1`. JSON camelCase. Enum dạng `SNAKE_UPPER`.
 - Cookie HttpOnly, `SameSite=Lax`, `Secure` ngoài Development. Access 15 phút, refresh 14 ngày (theo file cấu hình mẫu).
-- POST/PUT/PATCH/DELETE: `Origin` phải cùng origin với API hoặc nằm trong `Cors:AllowedOrigins`, sai thì 403 `Common.OriginNotAllowed`.
-- `Accept-Language: vi` hoặc `en`.
+- Cookie `access_token` có `Path=/`, `refresh_token` có `Path=/api/v1/auth`. Proxy không được đổi path.
+- POST/PUT/PATCH/DELETE: `Origin` phải cùng origin với API hoặc nằm trong `Cors:AllowedOrigins`, sai thì 403 `Common.OriginNotAllowed`. Không có `Origin` thì xét `Referer`; không có cả hai mà cũng không mang cookie đăng nhập thì được qua.
+- `Accept-Language: vi` (mặc định) hoặc `en`.
 - Rate limit theo IP: auth 5/phút (register, verify, resend, login, google), toàn cục 100/phút. Quá thì 429 `Common.RateLimited`.
 - Thành công trả object trực tiếp, không bọc `{ data }`.
 
 ## Lỗi (ProblemDetails)
 `{ status, title, detail, code, traceId, errors?: [{ field, code, message }] }`
-Validation 422, chưa đăng nhập 401, cấm 403, không thấy 404, trùng 409, lỗi nghiệp vụ khác 400.
+Validation 422, 401 (xem bảng dưới), cấm 403, không thấy 404, trùng 409, lỗi nghiệp vụ khác 400. `errors` chỉ có ở 422.
+
+| Code | Status | Ý nghĩa |
+|---|---|---|
+| `Auth.Unauthorized` | 401 | Chưa đăng nhập hoặc access token hết hạn. **Chỉ mã này mới gọi refresh** |
+| `Identity.InvalidRefreshToken` | 401 | Refresh thất bại |
+| `Identity.InvalidCredentials` | 401 | Sai email hoặc mật khẩu khi login |
+| `Identity.VerificationFailed` | 401 | Sai email, mật khẩu hoặc mã khi verify-email |
+| `Identity.InvalidGoogleToken` | 401 | Google idToken không hợp lệ |
+| `Auth.Forbidden` | 403 | Thiếu quyền |
+
+Phản hồi không phải ProblemDetails (BE tắt, proxy trả 500 rỗng) do FE tự gán mã `Client.*`.
 
 ## Phân trang
-Query `?page=&pageSize=`. Trả `{ items, page, pageSize, totalCount, totalPages, hasPreviousPage, hasNextPage }`.
+Query `?page=&pageSize=` (`pageSize` mặc định 10, tối đa 100). Trả `{ items, page, pageSize, totalCount, totalPages, hasPreviousPage, hasNextPage }`.
 
 ## Auth
-`User = { id, email, fullName, avatarUrl, roles: string[], permissions: string[] }`. Đã thấy role `CUSTOMER`; các role khác cần xác nhận.
+`User = { id, email, fullName, avatarUrl, roles: string[], permissions: string[] }`. Role: `CUSTOMER`, `OWNER`, `STAFF`, `ADMIN`.
 
 | Method | Path | Body | Trả về |
 |---|---|---|---|
@@ -32,6 +44,9 @@ Query `?page=&pageSize=`. Trả `{ items, page, pageSize, totalCount, totalPages
 | GET | /auth/me | (cookie) | 200 User |
 
 Validate: email tối đa 320; password đăng ký 8-128 ký tự, có chữ cái không dấu và chữ số; fullName tối đa 150; code đúng 6 chữ số.
+- Refresh thất bại vì bất kỳ lý do gì đều trả 401 và **xóa cả hai cookie**. Refresh token dùng lại sẽ thu hồi cả chuỗi phiên. FE chỉ được có một request refresh tại một thời điểm, kể cả nhiều tab.
+- Đề xuất cho team BE: `resend-verification` đang bind `VerifyEmailRequest` thay vì `ResendVerificationRequest`. FE chỉ gửi `email` (suy ra từ code là chạy được, chưa thử).
+
 Login chưa xác thực email trả 403 `Identity.EmailNotVerified`: chuyển sang màn nhập mã.
 
 ## Khác

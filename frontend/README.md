@@ -16,13 +16,12 @@ Frontend application for the Rally Hub platform, built with production-ready Rea
 
 - Auth flow with protected and guest routes
 - User and admin role-based navigation
-- Ritual catalog and ritual detail pages
-- Admin ritual management (create, edit, list)
+- Court search
 - Profile and user management pages
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 20.19+
 - npm 8+
 
 ## Setup
@@ -33,37 +32,28 @@ Frontend application for the Rally Hub platform, built with production-ready Rea
 npm install
 ```
 
-2. Create env file:
+2. Start the BE (`badminton-booking-be`) on `http://localhost:5029`.
+
+3. Run development server:
 
 ```bash
-cp .env.example .env
+npm run dev
 ```
 
-3. Update environment variables in `.env`.
+4. Open `http://localhost:3000`.
 
-4. Run development server:
+## API
 
-```bash
-npm dev
-```
-
-5. Open `http://localhost:5173`.
-
-## Environment Variables
-
-Required frontend env vars:
-
-```env
-VITE_VITE_API_URL=http://localhost:3000
-```
+The app calls `/api/v1` on its own origin. In development Vite proxies `/api` to `http://localhost:5029`. No env vars are needed.
 
 ## Available Scripts
 
 ```bash
-npm dev
-npm build
-npm preview
-npm lint
+npm run dev
+npm run build
+npm run preview
+npm run lint
+npm test
 ```
 
 ## Project Structure
@@ -73,12 +63,12 @@ src/
   app/            # app wiring: router, providers
   features/       # business features
   shared/         # shared ui, layouts, hooks, constants
-  lib/            # axios, env, query client
+  lib/            # axios, api errors, query client
   styles/         # global styles
 ```
 
 ## Deployment Notes
 
-- Set `VITE_VITE_API_URL` in the hosting dashboard (Vercel/Netlify).
+- The host must proxy `/api` to the BE: auth cookies are `SameSite=Lax`.
 - Use SPA rewrite rules for client-side routing.
-- Ensure backend CORS allows your frontend domain.
+- Add the frontend origin to the BE `Cors:AllowedOrigins`.
