@@ -6,7 +6,7 @@ import { useLogout } from "@/features/auth/hooks/useAuthMutations";
 import { useMe } from "@/features/auth/hooks/useMe";
 import { cn } from "@/lib/utils";
 
-const item = "inline-flex min-h-11 items-center whitespace-nowrap font-medium aria-[current=page]:font-bold";
+const item = "inline-flex min-h-11 min-w-11 items-center whitespace-nowrap font-medium aria-[current=page]:font-bold";
 
 function NavLinks() {
   const me = useMe();
@@ -37,8 +37,13 @@ function NavLinks() {
               Quản lý
             </Link>
           )}
-          <NavLink to="/profile" className={cn(item, "gap-2 font-bold")}>
-            <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-cream text-court">
+          <NavLink
+            to="/profile"
+            aria-label={`Hồ sơ của ${user.fullName}`}
+            title={user.fullName}
+            className={cn(item, "gap-2 font-bold")}
+          >
+            <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-cream text-court">
               {user.fullName.charAt(0).toUpperCase()}
             </span>
             <span className="max-w-40 truncate wide:max-xl:sr-only">{user.fullName}</span>

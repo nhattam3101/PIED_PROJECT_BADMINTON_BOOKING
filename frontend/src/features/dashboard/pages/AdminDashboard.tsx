@@ -25,7 +25,7 @@ export function AdminDashboard() {
           Admin Dashboard 🛡️
         </h1>
         <p style={{ color: "var(--muted-foreground)", fontSize: "0.85rem" }}>
-          Tổng quan hệ thống SmashBook
+          Tổng quan hệ thống RallyHub
         </p>
       </div>
 

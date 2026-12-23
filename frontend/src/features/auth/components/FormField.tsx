@@ -15,8 +15,8 @@ export function FormField({ id, label, error, type, className, ...props }: FormF
   const isPassword = type === "password";
 
   return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id} className="text-sm font-bold text-foreground">
+    <div className="grid gap-2">
+      <Label htmlFor={id} className="text-[17px] font-medium text-foreground">
         {label}
       </Label>
       <div className="relative">
@@ -26,14 +26,14 @@ export function FormField({ id, label, error, type, className, ...props }: FormF
           type={isPassword && shown ? "text" : type}
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={cn("h-12 rounded-xl", isPassword && "pr-12", error && "border-destructive", className)}
+          className={cn("h-[54px] rounded-xl px-4 text-[17px] md:text-[17px]", isPassword && "pr-12", error && "border-destructive", className)}
         />
         {isPassword && (
           <button
             type="button"
             onClick={() => setShown(!shown)}
             aria-label={`${shown ? "Ẩn" : "Hiện"} ${label.toLowerCase()}`}
-            className="absolute right-0 top-0 flex h-12 w-12 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute right-0 top-0 flex h-[54px] w-12 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground "
           >
             {shown ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
           </button>

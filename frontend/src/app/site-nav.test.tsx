@@ -41,7 +41,7 @@ describe("SiteNav", () => {
 
   it("đã đăng nhập: có tên, Quản lý theo role, Đăng xuất, không còn Đăng nhập", async () => {
     open({ id: "1", email: "a@b.com", fullName: "Nguyễn An", avatarUrl: null, roles: ["OWNER"], permissions: [] });
-    expect(await screen.findByRole("link", { name: "Nguyễn An" })).toBeDefined();
+    expect(await screen.findByRole("link", { name: "Hồ sơ của Nguyễn An" })).toBeDefined();
     expect(screen.getByRole("link", { name: "Quản lý" }).getAttribute("href")).toBe("/owner");
     expect(screen.getByRole("button", { name: "Đăng xuất" })).toBeDefined();
     expect(screen.queryByRole("link", { name: "Đăng nhập" })).toBeNull();

@@ -63,8 +63,8 @@ export function VerifyEmailForm() {
   const alreadyVerified = [verify.error?.code, resend.error?.code].includes(ALREADY_VERIFIED);
 
   return (
-    <form noValidate className="w-full space-y-4" onSubmit={handleSubmit(onSubmit)}>
-      <p aria-live="polite" className="text-center text-sm text-muted-foreground">
+    <form noValidate className="w-full space-y-5" onSubmit={handleSubmit(onSubmit)}>
+      <p aria-live="polite" className="text-muted-foreground">
         {sent ? (
           <>Đã gửi mã đến {pending ? <strong className="text-foreground">{pending.email}</strong> : "email của bạn"}.</>
         ) : pending ? (
@@ -114,7 +114,7 @@ export function VerifyEmailForm() {
         error={errors.code?.message}
         className="text-center text-2xl font-bold tracking-[0.4em] md:text-2xl"
       />
-      <Button type="submit" size="xl" disabled={verify.isPending} className="w-full font-extrabold">
+      <Button type="submit" size="pill" disabled={verify.isPending} className="w-full">
         {verify.isPending ? "Đang xác thực..." : "Xác nhận"}
       </Button>
       <Button

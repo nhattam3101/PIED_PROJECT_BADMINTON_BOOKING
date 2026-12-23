@@ -35,7 +35,7 @@ export function RegisterForm() {
     });
 
   return (
-    <form noValidate className="w-full space-y-4" onSubmit={handleSubmit(onSubmit)}>
+    <form noValidate className="w-full space-y-5" onSubmit={handleSubmit(onSubmit)}>
       <FormError
         message={errors.root?.message}
         loginEmail={registerUser.error?.code === "Identity.EmailTaken" ? getValues("email").trim() : undefined}
@@ -63,12 +63,12 @@ export function RegisterForm() {
         autoComplete="new-password"
         error={errors.password?.message}
       />
-      <Button type="submit" size="xl" disabled={registerUser.isPending} className="w-full font-extrabold">
+      <Button type="submit" size="pill" disabled={registerUser.isPending} className="w-full">
         {registerUser.isPending ? "Đang xử lý..." : "Đăng ký tài khoản"}
       </Button>
-      <p className="text-center text-sm font-medium text-muted-foreground">
+      <p className="">
         Đã có tài khoản?{" "}
-        <Link to={{ pathname: "/login", search }} className="inline-flex min-h-11 items-center font-bold text-primary hover:underline">
+        <Link to={{ pathname: "/login", search }} className="inline-flex min-h-11 items-center font-bold text-court underline underline-offset-4">
           Đăng nhập ngay
         </Link>
       </p>

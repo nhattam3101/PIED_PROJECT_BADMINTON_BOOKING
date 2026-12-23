@@ -9,7 +9,7 @@ export default function App() {
   return (
     <QueryProvider>
       <RouterProvider />
-      <Toaster position="top-right" richColors closeButton />
+      <Toaster position="top-right" richColors />
     </QueryProvider>
   );
 }

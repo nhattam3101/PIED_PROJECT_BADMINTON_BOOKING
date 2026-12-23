@@ -10,36 +10,28 @@ export function ProfilePage() {
   if (!user) return null;
 
   return (
-    <div className="mx-auto max-w-xl px-4 pb-24 pt-24 sm:px-6">
-      <h1 className="mb-6 text-2xl font-extrabold text-foreground">Hồ sơ cá nhân</h1>
-      <div className="mb-4 rounded-2xl border border-border bg-card p-5">
-        <div className="mb-4 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-primary text-2xl font-bold text-primary-foreground">
-          {user.avatarUrl ? (
-            <img src={user.avatarUrl} alt="" className="h-full w-full object-cover" />
-          ) : (
-            user.fullName.charAt(0).toUpperCase()
-          )}
-        </div>
-        <dl className="space-y-3">
-          {[
-            ["Họ và tên", user.fullName],
-            ["Email", user.email],
-            ["Vai trò", roleLabel(user.roles)],
-          ].map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-sm font-medium text-muted-foreground">{label}</dt>
-              <dd className="break-words font-bold text-foreground">{value}</dd>
-            </div>
-          ))}
-        </dl>
+    <div className="mx-auto max-w-2xl px-5 pt-10 pb-20">
+      <h1 className="poster text-[clamp(36px,6vw,64px)] text-court">Hồ sơ cá nhân</h1>
+      <div className="mt-8 mb-6 flex size-20 items-center justify-center overflow-hidden rounded-full bg-court text-3xl font-bold text-cream">
+        {user.avatarUrl ? (
+          <img src={user.avatarUrl} alt="" className="size-full object-cover" />
+        ) : (
+          user.fullName.charAt(0).toUpperCase()
+        )}
       </div>
-      <Button
-        onClick={() => logout.mutate()}
-        disabled={logout.isPending}
-        variant="destructive_outline"
-        size="xl"
-        className="w-full"
-      >
+      <dl>
+        {[
+          ["Họ và tên", user.fullName],
+          ["Email", user.email],
+          ["Vai trò", roleLabel(user.roles)],
+        ].map(([label, value]) => (
+          <div key={label} className="grid gap-1 border-t-2 border-ink py-4 wide:grid-cols-[180px_1fr]">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="font-bold break-words">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <Button onClick={() => logout.mutate()} disabled={logout.isPending} variant="destructive_outline" size="pill" className="mt-4">
         <LogOut aria-hidden /> Đăng xuất
       </Button>
     </div>

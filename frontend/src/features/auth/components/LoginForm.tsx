@@ -36,7 +36,7 @@ export function LoginForm() {
     });
 
   return (
-    <form noValidate className="w-full space-y-4" onSubmit={handleSubmit(onSubmit)}>
+    <form noValidate className="w-full space-y-5" onSubmit={handleSubmit(onSubmit)}>
       <FormError message={errors.root?.message} />
       <FormField
         {...register("email")}
@@ -54,12 +54,12 @@ export function LoginForm() {
         autoComplete="current-password"
         error={errors.password?.message}
       />
-      <Button type="submit" size="xl" disabled={login.isPending} className="w-full font-extrabold">
+      <Button type="submit" size="pill" disabled={login.isPending} className="w-full">
         {login.isPending ? "Đang xử lý..." : "Đăng nhập"}
       </Button>
-      <p className="text-center text-sm font-medium text-muted-foreground">
+      <p className="">
         Chưa có tài khoản?{" "}
-        <Link to={{ pathname: "/register", search }} className="inline-flex min-h-11 items-center font-bold text-primary hover:underline">
+        <Link to={{ pathname: "/register", search }} className="inline-flex min-h-11 items-center font-bold text-court underline underline-offset-4">
           Tạo tài khoản ngay
         </Link>
       </p>

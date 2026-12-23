@@ -266,4 +266,16 @@ describe("kết thúc phiên", () => {
     await waitFor(() => expect(app.url()).toBe("/login?next=%2Fprofile"));
     await heading("Đăng nhập");
   });
+
+  it.each(["/", "/courts", "/khong-co-trang"])("hết phiên ở trang công khai %s: ở lại, chỉ bỏ user", async (path) => {
+    const state = backend(userWith("CUSTOMER"));
+    const app = open(path);
+    await screen.findByRole("button", { name: "Đăng xuất" });
+    state.user = null;
+    await app.client.refetchQueries();
+    await waitFor(() => expect(app.client.getQueryData(["me"])).toBeNull());
+    await delay(50);
+    expect(app.url()).toBe(path);
+    expect(screen.queryByRole("button", { name: "Đăng xuất" })).toBeNull();
+  });
 });

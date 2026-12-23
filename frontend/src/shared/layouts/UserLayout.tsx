@@ -7,7 +7,7 @@ import { SiteNav } from "@/shared/components/layout/SiteNav";
 
 export function UserLayout() {
   const location = useLocation();
-  const hideHeaderFooter = ["/login", "/register"].includes(location.pathname);
+  const hideHeaderFooter = ["/login", "/register", "/verify-email"].includes(location.pathname);
 
   // Rời luồng verify thì bỏ email/password khỏi bộ nhớ.
   useEffect(() => {
