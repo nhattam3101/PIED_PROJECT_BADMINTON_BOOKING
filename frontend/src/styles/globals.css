@@ -5,6 +5,9 @@
 
 @theme inline {
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-poster: "Archivo Variable", system-ui, sans-serif;
+  --breakpoint-wide: 801px;
+  --animate-bob: bob 5s ease-in-out infinite alternate;
   --color-court: var(--court);
   --color-court-deep: var(--court-deep);
   --color-shuttle: var(--shuttle);
@@ -54,7 +57,9 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
+/* .theme-light: trang người chơi luôn light, kể cả khi <html> còn class dark. */
+:root,
+.theme-light {
   --radius: 0.75rem;
   --background: #ffffff;
   --foreground: #101838;
@@ -145,36 +150,37 @@
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply text-primary;
-  }
+.theme-light {
+  color-scheme: light;
+}
 
-  .bg-primary-gradient {
-    @apply bg-primary;
-  }
+/* Màu viền focus đổi theo nền: section đặt --focus. */
+.theme-light :focus-visible {
+  outline: 3px solid var(--focus, var(--ring));
+  outline-offset: 3px;
+}
 
-  .hover-lift {
-    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
-  }
+@utility poster {
+  font-family: var(--font-poster);
+  font-weight: 900;
+  font-stretch: 88%;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
 
-  .container-landing {
-    @apply max-w-7xl mx-auto px-6;
-  }
+@utility tilt {
+  transform: rotate(-5deg) skewX(-7deg);
+  transform-origin: 0 100%;
+}
 
-  /* Scroll Reveal Animations */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes bob {
+  to {
+    translate: 0 -10px;
   }
+}
 
-  .reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Smooth Scrolling */
+@media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }

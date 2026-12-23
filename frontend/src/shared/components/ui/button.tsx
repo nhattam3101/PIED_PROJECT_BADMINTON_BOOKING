@@ -11,6 +11,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
+        shuttle: "bg-shuttle text-ink motion-safe:hover:-translate-y-0.5",
+        ink: "bg-ink text-cream motion-safe:hover:-translate-y-0.5",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         destructive_outline:
@@ -31,6 +33,7 @@ const buttonVariants = cva(
         lg: "h-11 rounded-md px-8",
         xl: "h-12 md:h-[52px] rounded-xl px-8 text-base md:text-lg",
         icon: "h-9 w-9",
+        pill: "min-h-14 gap-3 rounded-full px-[30px] text-lg font-bold [&_svg]:size-6",
       },
     },
     defaultVariants: {

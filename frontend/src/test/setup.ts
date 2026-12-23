@@ -10,3 +10,6 @@ afterEach(() => {
   server.resetHandlers();
 });
 afterAll(() => server.close());
+
+// jsdom chưa có scrollTo; ScrollRestoration của router gọi nó.
+window.scrollTo = () => {};
