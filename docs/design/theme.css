@@ -1,0 +1,56 @@
+/* Theme RallyHub. Trong frontend/src/styles/globals.css: thay khối :root và .dark bằng khối dưới,
+   và thêm phần @theme inline vào khối đang có. Giữ nguyên các biến chart/sidebar chưa nêu. */
+@theme inline {
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --color-court: #1a35b8;
+  --color-court-deep: #0f2275;
+  --color-shuttle: #ff7340;
+  --color-shuttle-ink: #b4400f;
+  --color-cream: #fff9ec;
+  --color-ink: #101838;
+  --color-success: #12703f;
+  --color-warning: #8a5a00;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #101838;
+  --card: #ffffff;
+  --card-foreground: #101838;
+  --popover: #ffffff;
+  --popover-foreground: #101838;
+  --primary: #1a35b8;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1fb;
+  --secondary-foreground: #101838;
+  --muted: #f4f5fb;
+  --muted-foreground: #4a5578;
+  --accent: #eef1fb;
+  --accent-foreground: #101838;
+  --destructive: #b3261e;
+  --border: #d8dceb;
+  --input: #68739a;
+  --ring: #1a35b8;
+}
+
+.dark {
+  --background: #0b1130;
+  --foreground: #fff9ec;
+  --card: #141c46;
+  --card-foreground: #fff9ec;
+  --popover: #141c46;
+  --popover-foreground: #fff9ec;
+  --primary: #8fa2ff;
+  --primary-foreground: #0b1130;
+  --secondary: #1e2858;
+  --secondary-foreground: #fff9ec;
+  --muted: #1e2858;
+  --muted-foreground: #b9c2e8;
+  --accent: #1e2858;
+  --accent-foreground: #fff9ec;
+  --destructive: #ff8a80;
+  --border: #2b3770;
+  --input: #68739a;
+  --ring: #8fa2ff;
+}
