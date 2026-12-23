@@ -13,4 +13,5 @@ Giữ theo mẫu `docs/design/poster/index.html`. BE chưa có API sân và đ�
 | Meta `index.html` | "Tìm sân cầu lông gần bạn, xem giờ trống và đặt sân." | như hero | ☐ |
 
 ## Khác
+- ☐ Đăng nhập Google: đặt `VITE_GOOGLE_CLIENT_ID` ở môi trường build và `Google:ClientId` ở BE (cùng giá trị); thêm domain production vào Authorized JavaScript origins.
 - ☐ Trang Tìm sân đang chạy trên dữ liệu mẫu (`features/courts/mock.ts`): thay bằng API thật hoặc gỡ trang.

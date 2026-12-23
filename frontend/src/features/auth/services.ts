@@ -7,6 +7,7 @@ export const authService = {
   register: (body: RegisterInput) => apiClient.post<never, void>("/auth/register", body),
   resend: (email: string) => apiClient.post<never, void>("/auth/resend-verification", { email }),
   login: (body: LoginInput) => withSessionLock(() => sessionClient.post<never, User>("/auth/login", body)),
+  google: (idToken: string) => withSessionLock(() => sessionClient.post<never, User>("/auth/google", { idToken })),
   verifyEmail: (body: VerifyInput) =>
     withSessionLock(() => sessionClient.post<never, User>("/auth/verify-email", body)),
   logout: () => withSessionLock(() => sessionClient.post<never, void>("/auth/logout")),

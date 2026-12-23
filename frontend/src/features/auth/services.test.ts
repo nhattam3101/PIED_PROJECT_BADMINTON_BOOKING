@@ -8,6 +8,7 @@ describe("request giữ lock phiên", () => {
     ["/auth/login", () => authService.login({ email: "a@b.com", password: "p" })],
     ["/auth/verify-email", () => authService.verifyEmail({ email: "a@b.com", password: "p", code: "123456" })],
     ["/auth/logout", () => authService.logout()],
+    ["/auth/google", () => authService.google("id-token")],
   ])("%s nhận 401 Auth.Unauthorized thì không treo", async (path, call) => {
     server.use(
       http.post(`http://localhost:3000/api/v1${path}`, () =>

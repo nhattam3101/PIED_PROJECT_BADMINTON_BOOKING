@@ -10,7 +10,7 @@
 | Quên mật khẩu | Đã bỏ link ở màn đăng nhập |
 | Upload avatar | Chỉ hiển thị `avatarUrl` |
 | Đăng ký chủ sân | Đã bỏ |
-| Google ClientId | Nút Google đang ẩn (API `/auth/google` đã có) |
+| `Google:ClientId` | FE đã có nút Google. BE cần đặt cùng giá trị với `VITE_GOOGLE_CLIENT_ID`, để trống thì trả `Identity.InvalidGoogleToken` |
 
 ## Lỗi
 - `POST /auth/resend-verification` bind `VerifyEmailRequest` thay vì `ResendVerificationRequest` (`AuthEndpoints.cs`). FE chỉ gửi `email`.
